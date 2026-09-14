@@ -37,7 +37,7 @@ spring:
     username: ${DB_NAME}
     password: ${DB_PASSWORD}
     hikari:
-      conection-timeout: 30000
+      connection-timeout: 30000
       idle-timeout: 30000
       max-lifetime: 60000
       minimum-idle: 5
@@ -74,10 +74,10 @@ logging:
 
 
 wp-api-config:
-  meta-app-secret: ${META_APP_SECRET:meta-app-secret}
-  wp-verify-token: ${WP_VERIFY_TOKEN:verify-token}
-  wp-access-token: ${WP_ACCESS_TOKEN:access-token}
-  wp-app-id: ${WP_APP_ID:app-id}
+  meta-app-secret: ${META_APP_SECRET}
+  wp-verify-token: ${WP_VERIFY_TOKEN}
+  wp-access-token: ${WP_ACCESS_TOKEN:}
+  wp-app-id: ${WP_APP_ID:}
 
 rabbit-mq-queue-config:
   main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}
