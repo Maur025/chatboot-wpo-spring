@@ -49,6 +49,24 @@ spring:
     hibernate:
       ddl-auto: create-drop
 
+  # RABBITMQ
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq-chatboot}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        concurrency: 2
+        max-concurrent: 5
+        prefetch: 1
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000
+          multiplier: 2.0
+          max-interval: 10000
+
 # LOGGING
 logging:
   level:
@@ -60,3 +78,12 @@ wp-api-config:
   wp-verify-token: ${WP_VERIFY_TOKEN:verify-token}
   wp-access-token: ${WP_ACCESS_TOKEN:access-token}
   wp-app-id: ${WP_APP_ID:app-id}
+
+rabbit-mq-queue-config:
+  main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}
+  main-exchange: ${RABBITMQ_MAIN_EXCHANGE:task.exchange}
+  routing-key: ${RABBITMQ_ROUTING_KEY:task.process.key}
+
+  dlq-queue: ${RABBITMQ_DLQ_QUEUE:task.process.dlq}
+  dlq-exchange: ${RABBITMQ_DLQ_EXCHANGE:task.dlx}
+  dlq-routing-key: ${RABBITMQ_DLQ_ROUTING_KEY:task.process.dlq.key}

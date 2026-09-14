@@ -1,0 +1,20 @@
+services:
+  rabbitmq-chatboot:
+    container_name: rabbitmq-chatboot
+    hostname: rabbitmq-chatboot
+    image: rabbitmq:4.0-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-chatboot-data:/var/lib/rabbitmq
+    networks:
+      - compose-net
+    restart: unless-stopped
+
+volumes:
+  rabbitmq-chatboot-data:
+
+networks:
+  compose-net:
+    external: true

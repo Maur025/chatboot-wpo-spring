@@ -1,5 +1,7 @@
 package com.kernotec.chatbootwp.rest.controller;
 
+import com.kernotec.chatbootwp.queue.QueueTaskPublisher;
+import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import com.kernotec.chatbootwp.rest.ApiSpec.WhatsappWebhookSpec;
 import com.kernotec.chatbootwp.rest.dto.request.VerifyWebhookRequest;
 import com.kernotec.chatbootwp.rest.dto.response.HandleIncomingWebhookResponse;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class WhatsappWebhookController {
 
     private final WhatsappWebhookService whatsappWebhookService;
+    private final QueueTaskPublisher queueTaskPublisher;
 
     @PostMapping
     @ResponseStatus(HttpStatus.OK)
@@ -48,4 +51,13 @@ public class WhatsappWebhookController {
 
         return ResponseEntity.ok(challenge);
     }
+
+    @PostMapping("test-queue")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<String> testQueue(@RequestBody TaskQueueDto payload) {
+        queueTaskPublisher.publish(payload);
+
+        return ResponseEntity.ok("Message sent to queue");
+    }
+
 }
