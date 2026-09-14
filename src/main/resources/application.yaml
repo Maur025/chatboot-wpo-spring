@@ -1,6 +1,28 @@
+# SERVER
+server:
+  port: ${PORT_APP:8080}
+
+#APP
+kernotec:
+  info:
+    title: ${APP_TITLE:CHATBOOT WP}
+    description: ${APP_DESCRIPTION:Chatboot WP operational API}
+    version: ${APP_VERSION:local}
+  servers:
+    - url: ${APP_SERVER_URL:http://localhost:8080}
+      description: ${APP_SERVER_DESCRIPTION:API of Chatboot WP application}
+
 spring:
+
   application:
     name: chatbootwp
+
+  # SERVERLET
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
   ai:
     google:
       genai:
@@ -9,10 +31,32 @@ spring:
           options:
             model: gemini-3.1-flash-lite
 
+  # DATASOURCE
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
     username: ${DB_NAME}
     password: ${DB_PASSWORD}
+    hikari:
+      conection-timeout: 30000
+      idle-timeout: 30000
+      max-lifetime: 60000
+      minimum-idle: 5
+      maximum-pool-size: 10
+
+  # JPA
   jpa:
+    show-sql: false
     hibernate:
       ddl-auto: create-drop
+
+# LOGGING
+logging:
+  level:
+    root: ${LOGGING_LEVEL:WARN}
+
+
+wp-api-config:
+  meta-app-secret: ${META_APP_SECRET:meta-app-secret}
+  wp-verify-token: ${WP_VERIFY_TOKEN:verify-token}
+  wp-access-token: ${WP_ACCESS_TOKEN:access-token}
+  wp-app-id: ${WP_APP_ID:app-id}
