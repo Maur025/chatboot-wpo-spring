@@ -23,4 +23,14 @@ public class ApiSpec {
         private ChatbotModelTestSpec() {
         }
     }
+
+    public static final class RabbitQueueTestSpec {
+
+        public static final String BASE_PATH = ROOT_PATH + "/rabbit-queue-test";
+        public static final String TAG_NAME = "RABBIT QUEUE TEST";
+        public static final String TAG_DESCRIPTION = "Rabbit Queue Test management";
+
+        private RabbitQueueTestSpec() {
+        }
+    }
 }
