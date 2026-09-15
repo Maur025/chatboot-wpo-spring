@@ -8,6 +8,8 @@ import com.kernotec.chatbootwp.rest.dto.request.VerifyWebhookRequest;
 import com.kernotec.chatbootwp.rest.dto.request.wp.incoming.webhook.WpChangeRequest;
 import com.kernotec.chatbootwp.rest.dto.request.wp.incoming.webhook.WpMessageRequest;
 import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -37,12 +39,23 @@ public class WhatsappWebhookService {
     public void handleWebhookEvent(HandleIncomingWebhookRequest request) {
         log.info("Received a new webhook event");
 
+        if (request.entry()
+            .isEmpty())
+        {
+            log.debug("Nothing to process, entry is empty");
+            return;
+        }
+
         for (WpChangeRequest change : request.entry()
             .getFirst()
             .changes()) {
 
-            for (WpMessageRequest message : change.value()
-                .messages()) {
+            List<WpMessageRequest> messages = Objects.requireNonNullElse(
+                change.value()
+                    .messages(), List.of()
+            );
+
+            for (WpMessageRequest message : messages) {
 
                 queueTaskPublisher.publish(TaskQueueDto.builder()
                     .from(message.from())

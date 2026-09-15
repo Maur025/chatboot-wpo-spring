@@ -20,7 +20,18 @@ public class QueueTaskConsumer {
     public void processTask(TaskQueueDto task) {
         log.info("Procesing task {}", task);
 
+        if (task.body() == null || task.body()
+            .isEmpty())
+        {
+            log.warn("Task body is empty, skipping processing for task {}", task);
+            return;
+        }
+
+        whatsappClientService.markMessageAsReadAndTyping(task.wamId());
+
         String response = chatbotService.chat(task.body(), "test");
+
+        log.info("Response from chatbot service: {}", response);
 
         whatsappClientService.sendTextMessage(task.from(), response);
     }

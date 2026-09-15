@@ -58,6 +58,8 @@ spring:
           initial-interval: 1000
           multiplier: 2.0
           max-interval: 10000
+          not-deliverable-exceptions:
+            - org.springframework.web.client.HttpClientErrorException
 
 # LOGGING
 logging:
@@ -71,6 +73,7 @@ wp-api-config:
   wp-access-token: ${WP_ACCESS_TOKEN:}
   wp-app-id: ${WP_APP_ID:}
   wp-api-url: ${WP_API_URL:https://graph.facebook.com/v25.0}
+  wp-phone-number-id: ${WP_PHONE_NUMBER_ID:0000}
 
 rabbit-mq-queue-config:
   main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}

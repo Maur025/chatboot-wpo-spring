@@ -17,7 +17,7 @@ public class WhatsappClientConfig {
     @Bean
     public RestClient whatsappRestClient(RestClient.Builder builder) {
         return builder.baseUrl(wpConfigProps.getWpApiUrl())
-            .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer" + wpConfigProps.getWpAccessToken())
+            .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + wpConfigProps.getWpAccessToken())
             .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
             .build();
     }

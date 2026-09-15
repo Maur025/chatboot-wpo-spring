@@ -5,6 +5,7 @@ import com.kernotec.chatbootwp.web.client.dto.request.WhatsappMessageRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
 @Slf4j
@@ -19,12 +20,47 @@ public class WhatsappClientService {
         WhatsappMessageRequest payload = WhatsappMessageRequest.createTextMessage(
             toPhoneNumber, message);
 
-        String response = whatsappRestClient.post()
-            .uri("/{phoneNumberId}/messages", wpConfigProps.getWpAppId())
+        handleTryCatch(
+            () -> {
+                String response = postToMessagesEndpoint(payload);
+
+                log.info("Sent message to {}: {}", toPhoneNumber, response);
+            }, "sending message to " + toPhoneNumber
+        );
+    }
+
+    public void markMessageAsReadAndTyping(String wamId) {
+        WhatsappMessageRequest payload = WhatsappMessageRequest.createStatusUpdate(
+            "read", wamId, true);
+
+        handleTryCatch(
+            () -> {
+                String response = postToMessagesEndpoint(payload);
+
+                log.info("Updated message status to read for message ID {}: {}", wamId, response);
+            }, "updating status to read for message ID " + wamId
+        );
+    }
+
+    public String postToMessagesEndpoint(WhatsappMessageRequest payload) {
+        return whatsappRestClient.post()
+            .uri("/{phoneNumberId}/messages", wpConfigProps.getWpPhoneNumberId())
             .body(payload)
             .retrieve()
             .body(String.class);
+    }
 
-        log.info("Sent message to {}: {}", toPhoneNumber, response);
+    public void handleTryCatch(Runnable codeToTry, String actionDescription) {
+        try {
+            codeToTry.run();
+        } catch (HttpClientErrorException e) {
+            log.error("Error occurred while {}: {}", actionDescription, e.getMessage());
+
+            if (e.getStatusCode()
+                .is5xxServerError())
+            {
+                throw e;
+            }
+        }
     }
 }

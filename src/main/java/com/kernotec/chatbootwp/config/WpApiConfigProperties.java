@@ -24,4 +24,5 @@ public class WpApiConfigProperties {
     private String wpAppId;
 
     private String wpApiUrl;
+    private String wpPhoneNumberId;
 }
