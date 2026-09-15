@@ -1,9 +1,11 @@
 package com.kernotec.chatbootwp.rest.controller;
 
 import com.kernotec.chatbootwp.rest.ApiSpec.WhatsappWebhookSpec;
+import com.kernotec.chatbootwp.rest.dto.request.HandleIncomingWebhookRequest;
 import com.kernotec.chatbootwp.rest.dto.request.VerifyWebhookRequest;
 import com.kernotec.chatbootwp.rest.dto.response.HandleIncomingWebhookResponse;
 import com.kernotec.chatbootwp.service.WhatsappWebhookService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,9 +27,9 @@ public class WhatsappWebhookController {
     @PostMapping
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<HandleIncomingWebhookResponse> handleIncomingWebhook(
-        @RequestBody String payload)
+        @Valid @RequestBody HandleIncomingWebhookRequest request)
     {
-        whatsappWebhookService.handleWebhookEvent(payload);
+        whatsappWebhookService.handleWebhookEvent(request);
 
         return ResponseEntity.ok(HandleIncomingWebhookResponse.builder()
             .status("EVENT_RECEIVED")

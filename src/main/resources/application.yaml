@@ -70,6 +70,7 @@ wp-api-config:
   wp-verify-token: ${WP_VERIFY_TOKEN}
   wp-access-token: ${WP_ACCESS_TOKEN:}
   wp-app-id: ${WP_APP_ID:}
+  wp-api-url: ${WP_API_URL:https://graph.facebook.com/v25.0}
 
 rabbit-mq-queue-config:
   main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}
