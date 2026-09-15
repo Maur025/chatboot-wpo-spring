@@ -26,7 +26,9 @@ public class ChatbotServiceImpl implements ChatbotService {
 
     @PostConstruct
     void init() {
-        instructionsTemplate = new PromptTemplate(instructionsPrompt);
+        instructionsTemplate = PromptTemplate.builder()
+            .resource(instructionsPrompt)
+            .build();
     }
 
     @Override

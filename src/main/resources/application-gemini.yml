@@ -5,4 +5,4 @@ spring:
         api-key: ${GOOGLE_AI_API_KEY}
         chat:
           options:
-            model: gemini-3.1-flash-lite
+            model: ${GOOGLE_AI_MODEL:gemini-3.1-flash-lite}
