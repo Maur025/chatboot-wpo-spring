@@ -3,6 +3,7 @@ package com.kernotec.chatbootwp.rest.controller;
 import com.kernotec.chatbootwp.queue.QueueTaskPublisher;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import com.kernotec.chatbootwp.rest.ApiSpec.RabbitQueueTestSpec;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
@@ -23,7 +24,7 @@ public class RabbitQueueTestController {
 
     @PostMapping("test-add")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<String> testQueue(@RequestBody TaskQueueDto payload) {
+    public ResponseEntity<String> testQueue(@Valid @RequestBody TaskQueueDto payload) {
         queueTaskPublisher.publish(payload);
 
         return ResponseEntity.ok("Message sent to queue");

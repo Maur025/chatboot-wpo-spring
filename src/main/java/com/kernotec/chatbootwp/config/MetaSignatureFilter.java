@@ -12,9 +12,9 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.web.util.ContentCachingRequestWrapper;
 
 @Component
 @RequiredArgsConstructor
@@ -38,24 +38,50 @@ public class MetaSignatureFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
         FilterChain filterChain) throws ServletException, IOException
     {
-        var requestWrapper = new ContentCachingRequestWrapper(request, CACHE_LIMIT);
+        CachedBodyHttpServletRequest cachedRequest = getCachedRequest(request, response);
 
-        filterChain.doFilter(requestWrapper, response);
-
-        String signatureHeader = requestWrapper.getHeader(SIGNATURE_HEADER_NAME);
-
-        if (signatureHeader != null && signatureHeader.startsWith("sha256=")) {
-            String signatureHash = signatureHeader.substring(7);
-
-            byte[] bodyBytes = requestWrapper.getContentAsByteArray();
-
-            if (!isValidSignature(bodyBytes, signatureHash)) {
-                response.setStatus(HttpStatus.UNAUTHORIZED.value());
-                response.getWriter()
-                    .write("Invalid signature");
-            }
+        if (cachedRequest == null) {
+            return;
         }
 
+        String signatureHeader = cachedRequest.getHeader(SIGNATURE_HEADER_NAME);
+
+        if (signatureHeader == null || !signatureHeader.startsWith("sha256=")) {
+            rejectRequest(response, HttpStatus.BAD_REQUEST, "Missing or invalid signature header");
+            return;
+        }
+
+        byte[] bodyBytes = cachedRequest.getCachedBody();
+
+        String signatureHash = signatureHeader.substring(7);
+
+        if (!isValidSignature(bodyBytes, signatureHash)) {
+            rejectRequest(response, HttpStatus.UNAUTHORIZED, "Invalid signature");
+            return;
+        }
+
+        filterChain.doFilter(cachedRequest, response);
+    }
+
+    private CachedBodyHttpServletRequest getCachedRequest(HttpServletRequest request,
+        HttpServletResponse response) throws IOException
+    {
+        try {
+            return new CachedBodyHttpServletRequest(request, CACHE_LIMIT);
+        } catch (IOException e) {
+            rejectRequest(
+                response, HttpStatus.CONTENT_TOO_LARGE, "Content exceeds maximun allowed size");
+            return null;
+        }
+    }
+
+    private void rejectRequest(HttpServletResponse response, HttpStatus status, String message)
+        throws IOException
+    {
+        response.setStatus(status.value());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.getWriter()
+            .write("{\"error\": \"" + message + "\"}");
     }
 
     private boolean isValidSignature(byte[] bodyBytes, String signatureHash) {

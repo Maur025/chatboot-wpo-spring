@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 @Configuration
@@ -16,7 +17,8 @@ public class WhatsappClientConfig {
 
     @Bean
     public RestClient whatsappRestClient(RestClient.Builder builder) {
-        return builder.baseUrl(wpConfigProps.getWpApiUrl())
+        return builder.requestFactory(new JdkClientHttpRequestFactory())
+            .baseUrl(wpConfigProps.getWpApiUrl())
             .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + wpConfigProps.getWpAccessToken())
             .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
             .build();
