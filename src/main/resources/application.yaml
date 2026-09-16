@@ -23,10 +23,34 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
 
+  # LIQUIBASE
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    default-schema: ${DB_SCHEMA:public}
+
+  # JPA
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyJpaCompliantImpl
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:public}
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+
   # DATASOURCE
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
-    username: ${DB_NAME}
+    username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
       connection-timeout: 30000
@@ -34,12 +58,6 @@ spring:
       max-lifetime: 60000
       minimum-idle: 5
       maximum-pool-size: 10
-
-  # JPA
-  jpa:
-    show-sql: false
-    hibernate:
-      ddl-auto: create-drop
 
   # RABBITMQ
   rabbitmq:
