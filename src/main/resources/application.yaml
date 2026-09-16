@@ -23,14 +23,6 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
 
-  ai:
-    google:
-      genai:
-        api-key: ${GOOGLE_AI_API_KEY}
-        chat:
-          options:
-            model: gemini-3.1-flash-lite
-
   # DATASOURCE
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
@@ -66,6 +58,8 @@ spring:
           initial-interval: 1000
           multiplier: 2.0
           max-interval: 10000
+          not-deliverable-exceptions:
+            - org.springframework.web.client.HttpClientErrorException
 
 # LOGGING
 logging:
@@ -78,6 +72,8 @@ wp-api-config:
   wp-verify-token: ${WP_VERIFY_TOKEN}
   wp-access-token: ${WP_ACCESS_TOKEN:}
   wp-app-id: ${WP_APP_ID:}
+  wp-api-url: ${WP_API_URL:https://graph.facebook.com/v25.0}
+  wp-phone-number-id: ${WP_PHONE_NUMBER_ID:0000}
 
 rabbit-mq-queue-config:
   main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}

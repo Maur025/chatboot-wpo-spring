@@ -13,4 +13,24 @@ public class ApiSpec {
         private WhatsappWebhookSpec() {
         }
     }
+
+    public static final class ChatbotModelTestSpec {
+
+        public static final String BASE_PATH = ROOT_PATH + "/chatbot-model-test";
+        public static final String TAG_NAME = "CHATBOT MODEL TEST";
+        public static final String TAG_DESCRIPTION = "Chatbot Model Test management";
+
+        private ChatbotModelTestSpec() {
+        }
+    }
+
+    public static final class RabbitQueueTestSpec {
+
+        public static final String BASE_PATH = ROOT_PATH + "/rabbit-queue-test";
+        public static final String TAG_NAME = "RABBIT QUEUE TEST";
+        public static final String TAG_DESCRIPTION = "Rabbit Queue Test management";
+
+        private RabbitQueueTestSpec() {
+        }
+    }
 }

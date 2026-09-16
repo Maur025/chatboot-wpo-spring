@@ -1,7 +1,15 @@
 package com.kernotec.chatbootwp.service;
 
 import com.kernotec.chatbootwp.config.WpApiConfigProperties;
+import com.kernotec.chatbootwp.queue.QueueTaskPublisher;
+import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
+import com.kernotec.chatbootwp.rest.dto.request.HandleIncomingWebhookRequest;
 import com.kernotec.chatbootwp.rest.dto.request.VerifyWebhookRequest;
+import com.kernotec.chatbootwp.rest.dto.request.wp.incoming.webhook.WpChangeRequest;
+import com.kernotec.chatbootwp.rest.dto.request.wp.incoming.webhook.WpMessageRequest;
+import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -14,8 +22,9 @@ import org.springframework.web.server.ResponseStatusException;
 public class WhatsappWebhookService {
 
     private final WpApiConfigProperties wpApiConfigProperties;
+    private final QueueTaskPublisher queueTaskPublisher;
 
-    public String verifyWebhook(VerifyWebhookRequest request) {
+    public String verifyWebhook(@Valid VerifyWebhookRequest request) {
         if (!request.hubMode()
             .equals("subscribe") || !request.hubVerifyToken()
             .equals(wpApiConfigProperties.getWpVerifyToken()))
@@ -27,8 +36,42 @@ public class WhatsappWebhookService {
         return request.hubChallenge();
     }
 
-    public void handleWebhookEvent(String payload) {
-        log.info("Received webhook event: {}", payload);
+    public void handleWebhookEvent(HandleIncomingWebhookRequest request) {
+        log.info("Received a new webhook event");
 
+        if (request.entry()
+            .isEmpty())
+        {
+            log.debug("Nothing to process, entry is empty");
+            return;
+        }
+
+        for (WpChangeRequest change : request.entry()
+            .getFirst()
+            .changes()) {
+
+            List<WpMessageRequest> messages = Objects.requireNonNullElse(
+                change.value()
+                    .messages(), List.of()
+            );
+
+            for (WpMessageRequest message : messages) {
+
+                if (message.text() == null) {
+                    log.debug("Skipping message without text content, type={}", message.type());
+                    continue;
+                }
+
+                queueTaskPublisher.publish(TaskQueueDto.builder()
+                    .from(message.from())
+                    .fromUserId(message.fromUserId())
+                    .wamId(message.id())
+                    .timestamp(message.timestamp())
+                    .type(message.type())
+                    .body(message.text()
+                        .body())
+                    .build());
+            }
+        }
     }
 }

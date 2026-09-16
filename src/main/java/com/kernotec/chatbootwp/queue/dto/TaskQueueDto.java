@@ -1,9 +1,10 @@
 package com.kernotec.chatbootwp.queue.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
 @Builder
-public record TaskQueueDto(@NotBlank String name, String description) {
+public record TaskQueueDto(String from, String fromUserId, String wamId, String timestamp,
+                           String type, String body)
+{
 
 }

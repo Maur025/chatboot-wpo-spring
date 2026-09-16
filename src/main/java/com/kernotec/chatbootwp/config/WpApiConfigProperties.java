@@ -22,4 +22,7 @@ public class WpApiConfigProperties {
 
     private String wpAccessToken;
     private String wpAppId;
+
+    private String wpApiUrl;
+    private String wpPhoneNumberId;
 }
