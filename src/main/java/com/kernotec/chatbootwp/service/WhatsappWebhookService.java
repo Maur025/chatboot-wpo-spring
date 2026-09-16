@@ -57,6 +57,11 @@ public class WhatsappWebhookService {
 
             for (WpMessageRequest message : messages) {
 
+                if (message.text() == null) {
+                    log.debug("Skipping message without text content, type={}", message.type());
+                    continue;
+                }
+
                 queueTaskPublisher.publish(TaskQueueDto.builder()
                     .from(message.from())
                     .fromUserId(message.fromUserId())
