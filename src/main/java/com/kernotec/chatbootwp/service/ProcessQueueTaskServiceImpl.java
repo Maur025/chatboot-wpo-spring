@@ -14,6 +14,8 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
     private final WhatsappClientService whatsappClientService;
     private final ChatbotService chatbotService;
 
+    private final ChatMessageService chatMessageService;
+
     @Override
     public void processTask(TaskQueueDto task) {
         if (task.body() == null || task.body()
@@ -22,6 +24,8 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
             log.warn("Task body is empty, skipping processing for task {}", task);
             return;
         }
+
+        chatMessageService.persistMessage(task);
 
         whatsappClientService.markMessageAsReadAndTyping(task.wamId());
 

@@ -13,12 +13,12 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "chats", indexes = {@Index(name = "idx_chat_from", columnList = "from")})
+@Table(name = "chats", indexes = {@Index(name = "idx_chat_from", columnList = "from_identifier")})
 public class Chat extends BaseAuditEntity {
 
-    @Column(name = "from", nullable = false, unique = true)
-    private String from;
+    @Column(name = "from_identifier", nullable = false, unique = true)
+    private String fromIdentifier;
 
-    @Column(name = "from_user_id", nullable = false)
+    @Column(name = "from_user_id")
     private String fromUserId;
 }

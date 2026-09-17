@@ -4,6 +4,7 @@ import com.kernotec.chatbootwp.common.jpa.entity.BaseAuditEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -16,10 +17,10 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "messages")
+@Table(name = "messages", indexes = {@Index(name = "idx_message_wam_id", columnList = "wam_id")})
 public class Message extends BaseAuditEntity {
 
-    @Column(name = "wam_id", nullable = false)
+    @Column(name = "wam_id", nullable = false, unique = true)
     private String wamId;
 
     @Column(name = "timestamp", nullable = false)
@@ -31,7 +32,7 @@ public class Message extends BaseAuditEntity {
     @Column(name = "body", nullable = false, columnDefinition = "TEXT")
     private String body;
 
-    @Column(name = "status", nullable = false)
+    @Column(name = "status")
     private String status;
 
     @Column(name = "message_type", nullable = false)

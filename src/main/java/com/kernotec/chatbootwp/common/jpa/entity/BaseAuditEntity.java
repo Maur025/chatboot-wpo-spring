@@ -4,7 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.Version;
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,8 +25,8 @@ public abstract class BaseAuditEntity extends BaseEntity {
 
     @OptimisticLock(excluded = true)
     @CreatedDate
-    @Column(name = "created_at", nullable = false, columnDefinition = "timestamp default now()")
-    private ZonedDateTime createdAt;
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt;
 
     @OptimisticLock(excluded = true)
     @CreatedBy
@@ -35,8 +35,8 @@ public abstract class BaseAuditEntity extends BaseEntity {
 
     @OptimisticLock(excluded = true)
     @LastModifiedDate
-    @Column(name = "updated_at", nullable = false, columnDefinition = "timestamp default now()")
-    private ZonedDateTime updatedAt;
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
 
     @OptimisticLock(excluded = true)
     @LastModifiedBy
