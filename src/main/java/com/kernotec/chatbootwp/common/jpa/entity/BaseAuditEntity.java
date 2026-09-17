@@ -21,7 +21,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @MappedSuperclass
 @EntityListeners({AuditingEntityListener.class})
-public abstract class BaseAuditEntity {
+public abstract class BaseAuditEntity extends BaseEntity {
 
     @OptimisticLock(excluded = true)
     @CreatedDate
