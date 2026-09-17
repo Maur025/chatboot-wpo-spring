@@ -40,7 +40,7 @@ public class Message extends BaseAuditEntity {
     @Column(name = "is_bot_read", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private boolean isBotRead = false;
 
-    @Column(name = "was referred", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    @Column(name = "was_referred", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private boolean wasReferred = false;
 
     @Column(name = "chat_id", nullable = false)

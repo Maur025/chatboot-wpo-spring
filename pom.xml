@@ -37,7 +37,7 @@
     <java.version>25</java.version>
     <spring-ai.version>2.0.1</spring-ai.version>
     <mapstruct.version>1.6.3</mapstruct.version>
-    <liquibase.version>5.0.2</liquibase.version>
+    <liquibase.version>5.0.3</liquibase.version>
   </properties>
 
   <dependencies>
@@ -76,10 +76,10 @@
       <artifactId>spring-boot-starter-amqp-test</artifactId>
       <scope>test</scope>
     </dependency>
+
     <dependency>
-      <groupId>org.liquibase.ext</groupId>
-      <artifactId>liquibase-hibernate6</artifactId>
-      <version>${liquibase.version}</version>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-liquibase</artifactId>
     </dependency>
     <dependency>
       <groupId>org.liquibase</groupId>
@@ -207,61 +207,7 @@
         </executions>
       </plugin>
 
-      <plugin>
-        <groupId>org.liquibase</groupId>
-        <artifactId>liquibase-maven-plugin</artifactId>
-        <version>${liquibase.version}</version>
-        <configuration>
-          <referenceUrl>
-            hibernate:spring:com.kernotec.chatbootwp?dialect=org.hibernate.dialect.PostgreSQLDialect
-          </referenceUrl>
-          <changeLogFile>src/main/resources/db/changelog/db.changelog-master.yaml</changeLogFile>
-          <outputChangeLogFile>src/main/resources/db/changelog/changes/generated_diff.yaml
-          </outputChangeLogFile>
-        </configuration>
-        <dependencies>
-          <dependency>
-            <groupId>org.liquibase.ext</groupId>
-            <artifactId>liquibase-hibernate6</artifactId>
-            <version>${liquibase.version}</version>
-            <exclusions>
-              <exclusion>
-                <groupId>org.hibernate.orm</groupId>
-                <artifactId>hibernate-core</artifactId>
-              </exclusion>
-              <exclusion>
-                <groupId>org.hibernate.orm</groupId>
-                <artifactId>hibernate-envers</artifactId>
-              </exclusion>
-            </exclusions>
-          </dependency>
-
-          <dependency>
-            <groupId>org.jboss.logging</groupId>
-            <artifactId>jboss-logging</artifactId>
-            <version>3.6.3.Final</version>
-          </dependency>
-
-          <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <version>42.7.13</version>
-          </dependency>
-
-          <dependency>
-            <groupId>jakarta.validation</groupId>
-            <artifactId>jakarta.validation-api</artifactId>
-            <version>3.1.1</version>
-          </dependency>
-
-          <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-            <version>${project.parent.version}</version>
-          </dependency>
-        </dependencies>
-      </plugin>
-    </plugins>
+</plugins>
   </build>
 
   <profiles>

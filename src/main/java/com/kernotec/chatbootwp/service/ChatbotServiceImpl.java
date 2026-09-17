@@ -13,15 +13,15 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class ChatbotServiceImpl implements ChatbotService {
 
-    private final ChatClient geminiClient;
+    private final ChatClient openAiClient;
 
     @Value("classpath:prompts/instructions.st")
     private Resource instructionsPrompt;
 
     private PromptTemplate instructionsTemplate;
 
-    public ChatbotServiceImpl(ChatClient geminiClient) {
-        this.geminiClient = geminiClient;
+    public ChatbotServiceImpl(ChatClient openAiClient) {
+        this.openAiClient = openAiClient;
     }
 
     @PostConstruct
@@ -36,7 +36,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         log.info("Chatting with model: {}", model);
         String message = instructionsTemplate.render(Map.of("query", query));
 
-        return geminiClient.prompt(message)
+        return openAiClient.prompt(message)
             .call()
             .content();
     }

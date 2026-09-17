@@ -1,8 +1,8 @@
 spring:
   ai:
     openai:
+      base-url: ${OPENAI_BASE_URL:http://localhost:20128/v1}
       api-key: ${OPENAI_API_KEY}
-      base-url: ${OPENAI_BASE_URL:http://localhost:20128}
       chat:
         options:
           model: ${OPENAI_MODEL:auto}
