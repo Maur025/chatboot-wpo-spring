@@ -41,11 +41,11 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
         }
 
         chatMessageService.persistMessage(
-            task, MessageTypeEnum.REQUEST, MetaMessageStatusEnum.delivered);
+            task, MessageTypeEnum.INCOMING, MetaMessageStatusEnum.delivered);
 
         whatsappClientService.markMessageAsReadAndTyping(task.wamId());
 
-        String response = chatbotService.chat(task.body());
+        String response = chatbotService.chat(task.body(), task.from());
 
         log.info("Response from chatbot service: {}", response);
 
@@ -61,7 +61,7 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
                 .timestamp(String.valueOf(Instant.now()
                     .getEpochSecond()))
                 .type(whatsappMessageSent.type())
-                .build(), MessageTypeEnum.RESPONSE, MetaMessageStatusEnum.sent
+                .build(), MessageTypeEnum.OUTGOING, MetaMessageStatusEnum.sent
         );
     }
 }

@@ -4,6 +4,7 @@ import com.kernotec.chatbootwp.common.jpa.repository.BaseRepository;
 import com.kernotec.chatbootwp.common.jpa.service.BaseServiceImpl;
 import com.kernotec.chatbootwp.jpa.entity.Message;
 import com.kernotec.chatbootwp.jpa.repository.MessageRepository;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -27,5 +28,10 @@ public class MessageService extends BaseServiceImpl<Message, UUID> {
 
     public Optional<Message> findByWamId(String wamId) {
         return repository.findByWamId(wamId);
+    }
+
+    public List<Message> findByFromIdentifierAndTimestamp(String fromIdentifier, Long startTime)
+    {
+        return repository.findByFromIdentifierAndTimestamp(fromIdentifier, startTime);
     }
 }

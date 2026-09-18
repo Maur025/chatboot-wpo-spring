@@ -10,6 +10,7 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -22,6 +23,7 @@ public class ChatbotServiceImpl implements ChatbotService {
 
     private final ChatbotClientConfigProperties chatbotConfigProps;
     private final ClientUsageSelector clientUsageSelector;
+    private final CustomChatMemory customChatMemory;
 
     @Value("classpath:prompts/instructions.st")
     private Resource instructionsPrompt;
@@ -36,28 +38,30 @@ public class ChatbotServiceImpl implements ChatbotService {
     }
 
     @Override
-    public String chat(String query) {
+    public String chat(String query, String fromIdentifier) {
         log.info("Chatting with model: {}", chatbotConfigProps.getMainAiClient());
 
         String message = instructionsTemplate.render(Map.of("query", query));
+        List<Message> history = customChatMemory.get(fromIdentifier);
 
         try {
             ChatClient chatClient = clientUsageSelector.getChatClient(
                 chatbotConfigProps.getMainAiClient());
-            return chatClient.prompt(message)
-                .call()
-                .content();
+
+            return executeChatClient(chatClient, query, message, history);
         } catch (Exception ex) {
             log.warn(
                 "Main model [{}] failed. Starting fallback strategy. Cause:{}",
                 chatbotConfigProps.getMainAiClient(), ex.getMessage()
             );
 
-            return fallbackOnChatError(message, ex);
+            return fallbackOnChatError(query, message, history, ex);
         }
     }
 
-    private String fallbackOnChatError(String message, Exception primaryException) {
+    private String fallbackOnChatError(String query, String message, List<Message> history,
+        Exception primaryException)
+    {
         List<ClientUsageTypeEnum> fallbackClients = Arrays.stream(ClientUsageTypeEnum.values())
             .filter(clientType -> clientType != chatbotConfigProps.getMainAiClient())
             .toList();
@@ -69,9 +73,8 @@ public class ChatbotServiceImpl implements ChatbotService {
 
             try {
                 ChatClient chatClient = clientUsageSelector.getChatClient(clientType);
-                return chatClient.prompt(message)
-                    .call()
-                    .content();
+
+                return executeChatClient(chatClient, query, message, history);
             } catch (Exception ex) {
                 log.error("Fallback model [{}] failed: {}", clientType, ex.getMessage());
                 suppressedFailures.add(ex);
@@ -84,5 +87,15 @@ public class ChatbotServiceImpl implements ChatbotService {
         suppressedFailures.forEach(finalException::addSuppressed);
 
         throw finalException;
+    }
+
+    private String executeChatClient(ChatClient chatClient, String query, String message,
+        List<Message> history)
+    {
+        return chatClient.prompt(message)
+            .messages(history)
+            .user(query)
+            .call()
+            .content();
     }
 }

@@ -46,7 +46,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
 
     @BeforeEach
     void setUpChatbot() {
-        given(chatbotService.chat(any())).willReturn(CHATBOT_RESPONSE);
+        given(chatbotService.chat(any(), any())).willReturn(CHATBOT_RESPONSE);
     }
 
     @Nested
@@ -78,7 +78,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(never())
                     .sendTextMessage(any(), any());
                 then(chatbotService).should(never())
-                    .chat(any());
+                    .chat(any(), any());
             }
         }
 
@@ -104,7 +104,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY);
+                    .chat(BODY, "FROM");
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }
@@ -126,14 +126,14 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
 
                 // then
                 then(chatbotService).should(times(1))
-                    .chat(eq("What is the weather?"));
+                    .chat(eq("What is the weather?"), "FROM");
             }
 
             @Test
             void givenValidTask_thenSendsChatbotResponseToCorrectRecipient() {
                 // given
                 String customResponse = "Custom response";
-                given(chatbotService.chat(any())).willReturn(customResponse);
+                given(chatbotService.chat(any(), any())).willReturn(customResponse);
 
                 TaskQueueDto task = TaskQueueDto.builder()
                     .from(FROM)
@@ -171,7 +171,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY);
+                    .chat(BODY, "FROM");
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }
