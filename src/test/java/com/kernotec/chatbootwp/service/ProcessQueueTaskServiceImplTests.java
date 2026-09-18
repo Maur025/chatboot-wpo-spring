@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 
 import com.kernotec.chatbootwp.UnitTest;
+import com.kernotec.chatbootwp.common.enums.MetaMessageTypeEnum;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import com.kernotec.chatbootwp.web.client.WhatsappClientService;
 import java.util.stream.Stream;
@@ -26,7 +27,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
     private static final String FROM_USER_ID = "user-1";
     private static final String WAM_ID = "wamid-1";
     private static final String TIMESTAMP = "1234567890";
-    private static final String TYPE = "text";
+    private static final MetaMessageTypeEnum TYPE = MetaMessageTypeEnum.text;
     private static final String BODY = "Hello World";
     private static final String CHATBOT_RESPONSE = "Chatbot response";
 

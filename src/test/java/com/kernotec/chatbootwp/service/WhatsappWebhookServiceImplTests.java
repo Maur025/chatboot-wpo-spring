@@ -9,6 +9,10 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 
 import com.kernotec.chatbootwp.UnitTest;
+import com.kernotec.chatbootwp.common.enums.MetaChangeFieldEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageTypeEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessagingProductEnum;
+import com.kernotec.chatbootwp.common.enums.MetaObjectEnum;
 import com.kernotec.chatbootwp.config.WpApiConfigProperties;
 import com.kernotec.chatbootwp.queue.QueueTaskPublisher;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
@@ -58,8 +62,9 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
 
     static Stream<Arguments> messageTypesWithNullText() {
         return Stream.of(
-            Arguments.of("image"), Arguments.of("video"), Arguments.of("audio"),
-            Arguments.of("sticker"), Arguments.of("document")
+            Arguments.of(MetaMessageTypeEnum.image), Arguments.of(MetaMessageTypeEnum.video),
+            Arguments.of(MetaMessageTypeEnum.audio), Arguments.of(MetaMessageTypeEnum.sticker),
+            Arguments.of(MetaMessageTypeEnum.document)
         );
     }
 
@@ -127,7 +132,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
             void givenEmptyEntryList_thenDoesNotPublish() {
                 // given
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of())
                     .build();
 
@@ -143,19 +148,19 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
             void givenNullMessagesList_thenDoesNotPublish() {
                 // given
                 WpValueRequest value = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(null)
                     .build();
                 WpChangeRequest change = WpChangeRequest.builder()
                     .value(value)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 
@@ -170,7 +175,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
             @ParameterizedTest
             @MethodSource(
                 "com.kernotec.chatbootwp.service.WhatsappWebhookServiceImplTests#messageTypesWithNullText")
-            void givenMessageTypesWithNullText_thenDoesNotPublish(String messageType) {
+            void givenMessageTypesWithNullText_thenDoesNotPublish(MetaMessageTypeEnum messageType) {
                 // given
                 WpMessageRequest message = WpMessageRequest.builder()
                     .from("5511999999999")
@@ -181,19 +186,19 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .text(null)
                     .build();
                 WpValueRequest value = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(message))
                     .build();
                 WpChangeRequest change = WpChangeRequest.builder()
                     .value(value)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 
@@ -217,25 +222,25 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-1")
                     .id("wamid-1")
                     .timestamp("1234567890")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Hello World")
                         .build())
                     .build();
                 WpValueRequest value = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(message))
                     .build();
                 WpChangeRequest change = WpChangeRequest.builder()
                     .value(value)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 
@@ -263,7 +268,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-1")
                     .id("wamid-1")
                     .timestamp("1234567890")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("First message")
                         .build())
@@ -273,7 +278,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-2")
                     .id("wamid-2")
                     .timestamp("1234567891")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Second message")
                         .build())
@@ -283,25 +288,25 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-3")
                     .id("wamid-3")
                     .timestamp("1234567892")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Third message")
                         .build())
                     .build();
                 WpValueRequest value = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(message1, message2, message3))
                     .build();
                 WpChangeRequest change = WpChangeRequest.builder()
                     .value(value)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 
@@ -321,7 +326,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-1")
                     .id("wamid-1")
                     .timestamp("1234567890")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Message from change 1")
                         .build())
@@ -331,33 +336,33 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-2")
                     .id("wamid-2")
                     .timestamp("1234567891")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Message from change 2")
                         .build())
                     .build();
                 WpValueRequest value1 = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(message1))
                     .build();
                 WpValueRequest value2 = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(message2))
                     .build();
                 WpChangeRequest change1 = WpChangeRequest.builder()
                     .value(value1)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpChangeRequest change2 = WpChangeRequest.builder()
                     .value(value2)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change1, change2))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 
@@ -377,7 +382,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-1")
                     .id("wamid-1")
                     .timestamp("1234567890")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Valid message")
                         .build())
@@ -387,7 +392,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-2")
                     .id("wamid-2")
                     .timestamp("1234567891")
-                    .type("image")
+                    .type(MetaMessageTypeEnum.image)
                     .text(null)
                     .build();
                 WpMessageRequest videoMessage = WpMessageRequest.builder()
@@ -395,7 +400,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-3")
                     .id("wamid-3")
                     .timestamp("1234567892")
-                    .type("video")
+                    .type(MetaMessageTypeEnum.video)
                     .text(null)
                     .build();
                 WpMessageRequest anotherTextMessage = WpMessageRequest.builder()
@@ -403,25 +408,25 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                     .fromUserId("user-4")
                     .id("wamid-4")
                     .timestamp("1234567893")
-                    .type("text")
+                    .type(MetaMessageTypeEnum.text)
                     .text(WpTextRequest.builder()
                         .body("Another valid message")
                         .build())
                     .build();
                 WpValueRequest value = WpValueRequest.builder()
-                    .messagingProduct("whatsapp")
+                    .messagingProduct(MetaMessagingProductEnum.whatsapp)
                     .messages(List.of(textMessage, imageMessage, videoMessage, anotherTextMessage))
                     .build();
                 WpChangeRequest change = WpChangeRequest.builder()
                     .value(value)
-                    .field("messages")
+                    .field(MetaChangeFieldEnum.messages)
                     .build();
                 WpEntryRequest entry = WpEntryRequest.builder()
                     .id("entry-1")
                     .changes(List.of(change))
                     .build();
                 HandleIncomingWebhookRequest request = HandleIncomingWebhookRequest.builder()
-                    .object("whatsapp_business_account")
+                    .object(MetaObjectEnum.whatsapp_business_account)
                     .entry(List.of(entry))
                     .build();
 

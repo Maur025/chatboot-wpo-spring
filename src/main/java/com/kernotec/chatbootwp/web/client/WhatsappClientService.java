@@ -1,7 +1,10 @@
 package com.kernotec.chatbootwp.web.client;
 
+import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
 import com.kernotec.chatbootwp.config.WpApiConfigProperties;
 import com.kernotec.chatbootwp.web.client.dto.request.WhatsappMessageRequest;
+import com.kernotec.chatbootwp.web.client.dto.response.WhatsappMessageResponse;
+import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,43 +19,49 @@ public class WhatsappClientService {
     private final WpApiConfigProperties wpConfigProps;
     private final RestClient whatsappRestClient;
 
-    public void sendTextMessage(String toPhoneNumber, String message) {
+    public WhatsappMessageRequest sendTextMessage(String toPhoneNumber, String message) {
         WhatsappMessageRequest payload = WhatsappMessageRequest.createTextMessage(
             toPhoneNumber, message);
 
-        handleTryCatch(
-            () -> {
-                String response = postToMessagesEndpoint(payload);
+        WhatsappMessageResponse response = handleTryCatch(
+            () -> postToMessagesEndpoint(payload),
+            "sending message to " + toPhoneNumber
+        );
 
-                log.info("Sent message to {}: {}", toPhoneNumber, response);
-            }, "sending message to " + toPhoneNumber
+        log.info("Sent message to {}: {}", toPhoneNumber, response);
+
+        return WhatsappMessageRequest.cloneWithMessageId(
+            payload, response.messages()
+                .getFirst()
+                .id()
         );
     }
 
     public void markMessageAsReadAndTyping(String wamId) {
         WhatsappMessageRequest payload = WhatsappMessageRequest.createStatusUpdate(
-            "read", wamId, true);
+            MetaMessageStatusEnum.read, wamId, true);
 
-        handleTryCatch(
-            () -> {
-                String response = postToMessagesEndpoint(payload);
-
-                log.info("Updated message status to read for message ID {}: {}", wamId, response);
-            }, "updating status to read for message ID " + wamId
+        WhatsappMessageResponse response = handleTryCatch(
+            () -> postToMessagesEndpoint(payload),
+            "updating status to read for message ID " + wamId
         );
+
+        log.info("Updated message status to read for message ID {}: {}", wamId, response);
     }
 
-    public String postToMessagesEndpoint(WhatsappMessageRequest payload) {
+    public WhatsappMessageResponse postToMessagesEndpoint(WhatsappMessageRequest payload) {
         return whatsappRestClient.post()
             .uri("/{phoneNumberId}/messages", wpConfigProps.getWpPhoneNumberId())
             .body(payload)
             .retrieve()
-            .body(String.class);
+            .body(WhatsappMessageResponse.class);
     }
 
-    public void handleTryCatch(Runnable codeToTry, String actionDescription) {
+    public WhatsappMessageResponse handleTryCatch(Supplier<WhatsappMessageResponse> codeToTry,
+        String actionDescription)
+    {
         try {
-            codeToTry.run();
+            return codeToTry.get();
         } catch (HttpClientErrorException e) {
             log.error("Error occurred while {}: {}", actionDescription, e.getMessage());
 
@@ -62,5 +71,7 @@ public class WhatsappClientService {
                 throw e;
             }
         }
+
+        return null;
     }
 }

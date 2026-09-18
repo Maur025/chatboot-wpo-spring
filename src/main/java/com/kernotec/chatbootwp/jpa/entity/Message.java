@@ -1,8 +1,13 @@
 package com.kernotec.chatbootwp.jpa.entity;
 
+import com.kernotec.chatbootwp.common.enums.MessageTypeEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageTypeEnum;
 import com.kernotec.chatbootwp.common.jpa.entity.BaseAuditEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
@@ -12,6 +17,7 @@ import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OptimisticLock;
 
 @Getter
 @Setter
@@ -26,17 +32,23 @@ public class Message extends BaseAuditEntity {
     @Column(name = "timestamp", nullable = false)
     private Long timestamp;
 
+    @OptimisticLock(excluded = true)
+    @Enumerated(EnumType.STRING)
     @Column(name = "body_type", nullable = false)
-    private String bodyType;
+    private MetaMessageTypeEnum bodyType;
 
     @Column(name = "body", nullable = false, columnDefinition = "TEXT")
     private String body;
 
+    @OptimisticLock(excluded = true)
+    @Enumerated(EnumType.STRING)
     @Column(name = "status")
-    private String status;
+    private MetaMessageStatusEnum status;
 
+    @OptimisticLock(excluded = true)
+    @Enumerated(EnumType.STRING)
     @Column(name = "message_type", nullable = false)
-    private String messageType;
+    private MessageTypeEnum messageType;
 
     @Column(name = "is_bot_read", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private boolean isBotRead = false;

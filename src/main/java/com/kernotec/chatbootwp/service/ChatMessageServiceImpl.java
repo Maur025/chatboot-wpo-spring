@@ -2,6 +2,8 @@ package com.kernotec.chatbootwp.service;
 
 import com.kernotec.chatbootwp.command.ChatGetOrCreateCmd;
 import com.kernotec.chatbootwp.command.MessageCreateCmd;
+import com.kernotec.chatbootwp.common.enums.MessageTypeEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
 import com.kernotec.chatbootwp.jpa.entity.Chat;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +20,9 @@ public class ChatMessageServiceImpl implements ChatMessageService {
 
     @Override
     @Transactional(propagation = Propagation.REQUIRED)
-    public void persistMessage(TaskQueueDto task) {
+    public void persistMessage(TaskQueueDto task, MessageTypeEnum messageType,
+        MetaMessageStatusEnum status)
+    {
         Chat chat = chatGetOrCreateCmd.execute(ChatGetOrCreateCmd.Request.builder()
             .fromIdentifier(task.from())
             .fromUserId(task.fromUserId())
@@ -29,8 +33,8 @@ public class ChatMessageServiceImpl implements ChatMessageService {
             .timestamp(Long.valueOf(task.timestamp()))
             .bodyType(task.type())
             .body(task.body())
-            .status("delivered")
-            .messageType("request")
+            .status(status)
+            .messageType(messageType)
             .isBotRead(false)
             .wasReferred(false)
             .chatId(chat.getId())

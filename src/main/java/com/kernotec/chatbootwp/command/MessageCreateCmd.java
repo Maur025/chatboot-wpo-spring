@@ -1,6 +1,9 @@
 package com.kernotec.chatbootwp.command;
 
 import com.kernotec.chatbootwp.common.command.AbstractTransactionalRequiredCommand;
+import com.kernotec.chatbootwp.common.enums.MessageTypeEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageTypeEnum;
 import com.kernotec.chatbootwp.jpa.entity.Message;
 import com.kernotec.chatbootwp.jpa.service.MessageService;
 import jakarta.validation.constraints.NotNull;
@@ -36,10 +39,11 @@ public class MessageCreateCmd extends
     }
 
     @Builder
-    public record Request(@NotNull String wamId, @NotNull Long timestamp, @NotNull String bodyType,
-                          @NotNull String body, @NotNull String status, @NotNull String messageType,
-                          @NotNull Boolean isBotRead, @NotNull Boolean wasReferred,
-                          @NotNull UUID chatId)
+    public record Request(@NotNull String wamId, @NotNull Long timestamp,
+                          @NotNull MetaMessageTypeEnum bodyType, @NotNull String body,
+                          @NotNull MetaMessageStatusEnum status,
+                          @NotNull MessageTypeEnum messageType, @NotNull Boolean isBotRead,
+                          @NotNull Boolean wasReferred, @NotNull UUID chatId)
     {
 
     }

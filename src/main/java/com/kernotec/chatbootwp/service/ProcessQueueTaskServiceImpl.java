@@ -1,7 +1,12 @@
 package com.kernotec.chatbootwp.service;
 
+import com.kernotec.chatbootwp.common.enums.MessageTypeEnum;
+import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
+import com.kernotec.chatbootwp.jpa.service.MessageService;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import com.kernotec.chatbootwp.web.client.WhatsappClientService;
+import com.kernotec.chatbootwp.web.client.dto.request.WhatsappMessageRequest;
+import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -13,8 +18,8 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
 
     private final WhatsappClientService whatsappClientService;
     private final ChatbotService chatbotService;
-
     private final ChatMessageService chatMessageService;
+    private final MessageService messageService;
 
     @Override
     public void processTask(TaskQueueDto task) {
@@ -25,7 +30,18 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
             return;
         }
 
-        chatMessageService.persistMessage(task);
+        if (messageService.findByWamId(task.wamId())
+            .isPresent())
+        {
+            log.warn(
+                "Message with wamId {} already exists, skipping processing for task {}",
+                task.wamId(), task
+            );
+            return;
+        }
+
+        chatMessageService.persistMessage(
+            task, MessageTypeEnum.REQUEST, MetaMessageStatusEnum.delivered);
 
         whatsappClientService.markMessageAsReadAndTyping(task.wamId());
 
@@ -33,6 +49,19 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
 
         log.info("Response from chatbot service: {}", response);
 
-        whatsappClientService.sendTextMessage(task.from(), response);
+        WhatsappMessageRequest whatsappMessageSent = whatsappClientService.sendTextMessage(
+            task.from(), response);
+
+        chatMessageService.persistMessage(
+            TaskQueueDto.builder()
+                .from(whatsappMessageSent.to())
+                .wamId(whatsappMessageSent.messageId())
+                .body(whatsappMessageSent.text()
+                    .body())
+                .timestamp(String.valueOf(Instant.now()
+                    .getEpochSecond()))
+                .type(whatsappMessageSent.type())
+                .build(), MessageTypeEnum.RESPONSE, MetaMessageStatusEnum.sent
+        );
     }
 }
