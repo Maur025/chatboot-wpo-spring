@@ -83,7 +83,7 @@ class ChatbotServiceImplTests extends UnitTest {
             void givenValidQueryAndModel_thenReturnsContent() {
                 // given
                 // when
-                String result = chatbotService.chat(QUERY, MODEL);
+                String result = chatbotService.chat(QUERY);
 
                 // then
                 assertThat(result).isEqualTo(RESPONSE);
@@ -102,7 +102,7 @@ class ChatbotServiceImplTests extends UnitTest {
             void givenAnyQuery_thenRendersAndSendsPrompt(String query) {
                 // given
                 // when
-                String result = chatbotService.chat(query, MODEL);
+                String result = chatbotService.chat(query);
 
                 // then
                 assertThat(result).isEqualTo(RESPONSE);
@@ -117,7 +117,7 @@ class ChatbotServiceImplTests extends UnitTest {
             void givenAnyModel_thenChatsNormally(String model) {
                 // given
                 // when
-                String result = chatbotService.chat(QUERY, model);
+                String result = chatbotService.chat(QUERY);
 
                 // then
                 assertThat(result).isEqualTo(RESPONSE);
@@ -135,7 +135,7 @@ class ChatbotServiceImplTests extends UnitTest {
                 given(callResponseSpec.content()).willReturn(null);
 
                 // when
-                String result = chatbotService.chat(QUERY, MODEL);
+                String result = chatbotService.chat(QUERY);
 
                 // then
                 assertThat(result).isNull();
@@ -151,7 +151,7 @@ class ChatbotServiceImplTests extends UnitTest {
                 String query = null;
 
                 // when & then
-                assertThatThrownBy(() -> chatbotService.chat(query, MODEL)).isInstanceOf(
+                assertThatThrownBy(() -> chatbotService.chat(query)).isInstanceOf(
                     NullPointerException.class);
                 then(instructionsTemplate).should(org.mockito.Mockito.never())
                     .render(any());

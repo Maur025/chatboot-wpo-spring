@@ -29,7 +29,7 @@ public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
 
         whatsappClientService.markMessageAsReadAndTyping(task.wamId());
 
-        String response = chatbotService.chat(task.body(), "test");
+        String response = chatbotService.chat(task.body());
 
         log.info("Response from chatbot service: {}", response);
 

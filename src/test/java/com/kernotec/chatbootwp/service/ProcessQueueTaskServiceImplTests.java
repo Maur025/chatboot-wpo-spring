@@ -40,15 +40,12 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
     private ProcessQueueTaskServiceImpl processQueueTaskService;
 
     static Stream<Arguments> invalidBodyCases() {
-        return Stream.of(
-            Arguments.of((String) null),
-            Arguments.of("")
-        );
+        return Stream.of(Arguments.of((String) null), Arguments.of(""));
     }
 
     @BeforeEach
     void setUpChatbot() {
-        given(chatbotService.chat(any(), any())).willReturn(CHATBOT_RESPONSE);
+        given(chatbotService.chat(any())).willReturn(CHATBOT_RESPONSE);
     }
 
     @Nested
@@ -75,9 +72,12 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 processQueueTaskService.processTask(task);
 
                 // then
-                then(whatsappClientService).should(never()).markMessageAsReadAndTyping(any());
-                then(whatsappClientService).should(never()).sendTextMessage(any(), any());
-                then(chatbotService).should(never()).chat(any(), any());
+                then(whatsappClientService).should(never())
+                    .markMessageAsReadAndTyping(any());
+                then(whatsappClientService).should(never())
+                    .sendTextMessage(any(), any());
+                then(chatbotService).should(never())
+                    .chat(any());
             }
         }
 
@@ -103,7 +103,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY, "test");
+                    .chat(BODY);
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }
@@ -125,14 +125,14 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
 
                 // then
                 then(chatbotService).should(times(1))
-                    .chat(eq("What is the weather?"), eq("test"));
+                    .chat(eq("What is the weather?"));
             }
 
             @Test
             void givenValidTask_thenSendsChatbotResponseToCorrectRecipient() {
                 // given
                 String customResponse = "Custom response";
-                given(chatbotService.chat(any(), any())).willReturn(customResponse);
+                given(chatbotService.chat(any())).willReturn(customResponse);
 
                 TaskQueueDto task = TaskQueueDto.builder()
                     .from(FROM)
@@ -170,7 +170,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY, "test");
+                    .chat(BODY);
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }

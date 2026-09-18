@@ -101,3 +101,6 @@ rabbit-mq-queue-config:
   dlq-queue: ${RABBITMQ_DLQ_QUEUE:task.process.dlq}
   dlq-exchange: ${RABBITMQ_DLQ_EXCHANGE:task.dlx}
   dlq-routing-key: ${RABBITMQ_DLQ_ROUTING_KEY:task.process.dlq.key}
+
+chatbot-client-config:
+  main-ai-client: ${MAIN_AI_CLIENT:GEMINI}

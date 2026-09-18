@@ -24,6 +24,6 @@ public class ChatbotModelTestController {
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<String> chatTest(@RequestBody String query) {
 
-        return ResponseEntity.ok(chatbotService.chat(query, "test"));
+        return ResponseEntity.ok(chatbotService.chat(query));
     }
 }
