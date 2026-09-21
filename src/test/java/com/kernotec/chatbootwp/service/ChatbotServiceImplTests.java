@@ -3,12 +3,16 @@ package com.kernotec.chatbootwp.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.times;
 
 import com.kernotec.chatbootwp.UnitTest;
+import com.kernotec.chatbootwp.common.enums.ClientUsageTypeEnum;
+import com.kernotec.chatbootwp.config.ChatbotClientConfigProperties;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,6 +48,15 @@ class ChatbotServiceImplTests extends UnitTest {
     @Mock
     private PromptTemplate instructionsTemplate;
 
+    @Mock
+    private ChatbotClientConfigProperties chatbotConfigProps;
+
+    @Mock
+    private ClientUsageSelector clientUsageSelector;
+
+    @Mock
+    private CustomChatMemory customChatMemory;
+
     @InjectMocks
     private ChatbotServiceImpl chatbotService;
 
@@ -68,7 +81,12 @@ class ChatbotServiceImplTests extends UnitTest {
     void setUpChatbotService() {
         ReflectionTestUtils.setField(chatbotService, "instructionsTemplate", instructionsTemplate);
         given(instructionsTemplate.render(any())).willReturn(RENDERED_PROMPT);
+        given(chatbotConfigProps.getMainAiClient()).willReturn(ClientUsageTypeEnum.GEMINI);
+        given(clientUsageSelector.getChatClient(ClientUsageTypeEnum.GEMINI)).willReturn(geminiClient);
+        given(customChatMemory.get(any())).willReturn(List.of());
         given(geminiClient.prompt(any(String.class))).willReturn(chatClientRequestSpec);
+        given(chatClientRequestSpec.messages(anyList())).willReturn(chatClientRequestSpec);
+        given(chatClientRequestSpec.user(any(String.class))).willReturn(chatClientRequestSpec);
         given(chatClientRequestSpec.call()).willReturn(callResponseSpec);
         given(callResponseSpec.content()).willReturn(RESPONSE);
     }

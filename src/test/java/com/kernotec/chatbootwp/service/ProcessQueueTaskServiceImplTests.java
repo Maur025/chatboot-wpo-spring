@@ -9,8 +9,11 @@ import static org.mockito.Mockito.times;
 
 import com.kernotec.chatbootwp.UnitTest;
 import com.kernotec.chatbootwp.common.enums.MetaMessageTypeEnum;
+import com.kernotec.chatbootwp.jpa.service.MessageService;
 import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 import com.kernotec.chatbootwp.web.client.WhatsappClientService;
+import com.kernotec.chatbootwp.web.client.dto.request.WhatsappMessageRequest;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -37,6 +40,12 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
     @Mock
     private ChatbotService chatbotService;
 
+    @Mock
+    private ChatMessageService chatMessageService;
+
+    @Mock
+    private MessageService messageService;
+
     @InjectMocks
     private ProcessQueueTaskServiceImpl processQueueTaskService;
 
@@ -47,6 +56,9 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
     @BeforeEach
     void setUpChatbot() {
         given(chatbotService.chat(any(), any())).willReturn(CHATBOT_RESPONSE);
+        given(messageService.findByWamId(any())).willReturn(Optional.empty());
+        given(whatsappClientService.sendTextMessage(any(), any())).willReturn(
+            WhatsappMessageRequest.createTextMessage(FROM, CHATBOT_RESPONSE));
     }
 
     @Nested
@@ -104,7 +116,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY, "FROM");
+                    .chat(BODY, FROM);
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }
@@ -126,7 +138,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
 
                 // then
                 then(chatbotService).should(times(1))
-                    .chat(eq("What is the weather?"), "FROM");
+                    .chat(eq("What is the weather?"), eq(FROM));
             }
 
             @Test
@@ -171,7 +183,7 @@ class ProcessQueueTaskServiceImplTests extends UnitTest {
                 then(whatsappClientService).should(times(1))
                     .markMessageAsReadAndTyping(WAM_ID);
                 then(chatbotService).should(times(1))
-                    .chat(BODY, "FROM");
+                    .chat(BODY, FROM);
                 then(whatsappClientService).should(times(1))
                     .sendTextMessage(FROM, CHATBOT_RESPONSE);
             }

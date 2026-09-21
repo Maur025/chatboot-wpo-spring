@@ -256,7 +256,7 @@ class WhatsappWebhookServiceImplTests extends UnitTest {
                 assertThat(published.fromUserId()).isEqualTo("user-1");
                 assertThat(published.wamId()).isEqualTo("wamid-1");
                 assertThat(published.timestamp()).isEqualTo("1234567890");
-                assertThat(published.type()).isEqualTo("text");
+                assertThat(published.type()).isEqualTo(MetaMessageTypeEnum.text);
                 assertThat(published.body()).isEqualTo("Hello World");
             }
 
