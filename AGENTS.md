@@ -29,7 +29,7 @@ Used when entities change or when the DB/changelog are empty and the initial sch
    - `@Table(indexes=…)` and `unique=true` → `createIndex` / inline `uniqueConstraintName: <table>_<column>_key`.
 3. **FKs**: separate `addForeignKeyConstraint` (`constraintName: fk_message_chat`, base/referenced table+columns). Do NOT use the broken inline column FK syntax.
 4. Include `sql: CREATE EXTENSION IF NOT EXISTS "uuid-ossp"` first (required by `uuid_generate_v4()` default). It is idempotent ("already exists, skipping").
-5. **Reference it** from `src/main/resources/db/changelog/db.changelog-master.yaml` (empty file → create it):
+5. **Reference it** from `src/main/resources/db/changelog/db.changelog-master.xml` (empty file → create it):
    ```yaml
    databaseChangeLog:
      - include:

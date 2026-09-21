@@ -16,9 +16,9 @@ import lombok.Setter;
 @Table(name = "chats", indexes = {@Index(name = "idx_chat_from", columnList = "from_identifier")})
 public class Chat extends BaseAuditEntity {
 
-    @Column(name = "from_identifier", nullable = false, unique = true)
-    private String fromIdentifier;
+  @Column(name = "from_identifier", nullable = false, unique = true)
+  private String fromIdentifier;
 
-    @Column(name = "from_user_id")
-    private String fromUserId;
+  @Column(name = "from_user_id")
+  private String fromUserId;
 }
