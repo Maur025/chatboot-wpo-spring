@@ -11,7 +11,8 @@ import lombok.Builder;
 public record CompanyCreateRequest(@NotNull String name, String initials, String whoWeAre,
                                    String view, String mission, String ourMotivation,
                                    String ourValues, String website, String address,
-                                   @NotNull List<CompanyServiceCreateRequest> services)
+                                   @NotNull List<CompanyServiceCreateRequest> services,
+                                   @NotNull List<CompanyContactCreateRequest> contacts)
 {
 
 }

@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,7 +20,7 @@ import lombok.Setter;
 public class CompanyContact extends BaseEntity {
 
   @Column(name = "company_id", nullable = false)
-  private String companyId;
+  private UUID companyId;
 
   @Column(name = "label", nullable = false)
   private String label;

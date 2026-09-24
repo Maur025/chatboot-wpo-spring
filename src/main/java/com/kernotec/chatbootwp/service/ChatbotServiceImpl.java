@@ -21,81 +21,80 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ChatbotServiceImpl implements ChatbotService {
 
-    private final ChatbotClientConfigProperties chatbotConfigProps;
-    private final ClientUsageSelector clientUsageSelector;
-    private final CustomChatMemory customChatMemory;
+  private final ChatbotClientConfigProperties chatbotConfigProps;
+  private final ClientUsageSelector clientUsageSelector;
+  private final CustomChatMemory customChatMemory;
 
-    @Value("classpath:prompts/instructions.st")
-    private Resource instructionsPrompt;
+  @Value("classpath:prompts/instructions.st")
+  private Resource instructionsPrompt;
 
-    private PromptTemplate instructionsTemplate;
+  private PromptTemplate instructionsTemplate;
 
-    @PostConstruct
-    void init() {
-        instructionsTemplate = PromptTemplate.builder()
-            .resource(instructionsPrompt)
-            .build();
+  @PostConstruct
+  void init() {
+    instructionsTemplate = PromptTemplate.builder()
+      .resource(instructionsPrompt)
+      .build();
+  }
+
+  @Override
+  public String chat(String query, String fromIdentifier) {
+    log.info("Chatting with model: {}", chatbotConfigProps.getMainAiClient());
+
+    String message = instructionsTemplate.render(Map.of("query", query));
+    List<Message> history = customChatMemory.get(fromIdentifier);
+
+    try {
+      ChatClient chatClient = clientUsageSelector.getChatClient(
+        chatbotConfigProps.getMainAiClient());
+
+      return executeChatClient(chatClient, message, history);
+    } catch (Exception ex) {
+      log.warn(
+        "Main model [{}] failed. Starting fallback strategy. Cause:{}",
+        chatbotConfigProps.getMainAiClient(), ex.getMessage()
+      );
+
+      return fallbackOnChatError(message, history, ex);
+    }
+  }
+
+  private String fallbackOnChatError(String message, List<Message> history,
+    Exception primaryException)
+  {
+    List<ClientUsageTypeEnum> fallbackClients = Arrays.stream(ClientUsageTypeEnum.values())
+      .filter(clientType -> clientType != chatbotConfigProps.getMainAiClient())
+      .toList();
+
+    List<Throwable> suppressedFailures = new ArrayList<>();
+
+    for (ClientUsageTypeEnum clientType : fallbackClients) {
+      log.info("Attempting fallback with model: {}", clientType);
+
+      try {
+        ChatClient chatClient = clientUsageSelector.getChatClient(clientType);
+
+        return executeChatClient(chatClient, message, history);
+      } catch (Exception ex) {
+        log.error("Fallback model [{}] failed: {}", clientType, ex.getMessage());
+        suppressedFailures.add(ex);
+      }
     }
 
-    @Override
-    public String chat(String query, String fromIdentifier) {
-        log.info("Chatting with model: {}", chatbotConfigProps.getMainAiClient());
+    var finalException = new RuntimeException(
+      "All AI models (main and fallbacks) failed to process the request.", primaryException);
 
-        String message = instructionsTemplate.render(Map.of("query", query));
-        List<Message> history = customChatMemory.get(fromIdentifier);
+    suppressedFailures.forEach(finalException::addSuppressed);
 
-        try {
-            ChatClient chatClient = clientUsageSelector.getChatClient(
-                chatbotConfigProps.getMainAiClient());
+    throw finalException;
+  }
 
-            return executeChatClient(chatClient, query, message, history);
-        } catch (Exception ex) {
-            log.warn(
-                "Main model [{}] failed. Starting fallback strategy. Cause:{}",
-                chatbotConfigProps.getMainAiClient(), ex.getMessage()
-            );
-
-            return fallbackOnChatError(query, message, history, ex);
-        }
-    }
-
-    private String fallbackOnChatError(String query, String message, List<Message> history,
-        Exception primaryException)
-    {
-        List<ClientUsageTypeEnum> fallbackClients = Arrays.stream(ClientUsageTypeEnum.values())
-            .filter(clientType -> clientType != chatbotConfigProps.getMainAiClient())
-            .toList();
-
-        List<Throwable> suppressedFailures = new ArrayList<>();
-
-        for (ClientUsageTypeEnum clientType : fallbackClients) {
-            log.info("Attempting fallback with model: {}", clientType);
-
-            try {
-                ChatClient chatClient = clientUsageSelector.getChatClient(clientType);
-
-                return executeChatClient(chatClient, query, message, history);
-            } catch (Exception ex) {
-                log.error("Fallback model [{}] failed: {}", clientType, ex.getMessage());
-                suppressedFailures.add(ex);
-            }
-        }
-
-        var finalException = new RuntimeException(
-            "All AI models (main and fallbacks) failed to process the request.", primaryException);
-
-        suppressedFailures.forEach(finalException::addSuppressed);
-
-        throw finalException;
-    }
-
-    private String executeChatClient(ChatClient chatClient, String query, String message,
-        List<Message> history)
-    {
-        return chatClient.prompt(message)
-            .messages(history)
-            .user(query)
-            .call()
-            .content();
-    }
+  private String executeChatClient(ChatClient chatClient, String message, List<Message> history)
+  {
+    return chatClient.prompt()
+      .messages(history)
+      .user(message)
+      .call()
+      .content();
+  }
 }
