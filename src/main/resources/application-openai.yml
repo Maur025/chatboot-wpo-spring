@@ -4,5 +4,7 @@ spring:
       base-url: ${OPENAI_BASE_URL:http://localhost:20128/v1}
       api-key: ${OPENAI_API_KEY}
       chat:
-        options:
-          model: ${OPENAI_MODEL:auto}
+        model: ${OPENAI_MODEL:auto}
+        temperature: ${MODEL_TEMPERATURE:0.4}
+        top-p: ${MODEL_TOP_P:0.85}
+        max-tokens: ${MODEL_OUTPUT_TOKENS:2048}
