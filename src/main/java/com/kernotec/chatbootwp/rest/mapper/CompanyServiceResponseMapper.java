@@ -1,4 +1,4 @@
-package com.kernotec.chatbootwp.rest.dto.mapper;
+package com.kernotec.chatbootwp.rest.mapper;
 
 import com.kernotec.chatbootwp.jpa.entity.CompanyService;
 import com.kernotec.chatbootwp.rest.dto.response.CompanyServiceResponse;

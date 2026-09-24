@@ -28,10 +28,7 @@ public class CompanyCreateCmd extends
     company.setOurMotivation(request.ourMotivation());
     company.setOurValues(request.ourValues());
     company.setWebsite(request.website());
-    company.setEmail(request.email());
-    company.setPhone(request.phone());
     company.setAddress(request.address());
-    company.setOtherSocialLinks(request.otherSocialLinks());
 
     return companyService.save(company);
   }
@@ -39,8 +36,7 @@ public class CompanyCreateCmd extends
   @Builder
   public record Request(@NotNull String name, @NotNull String initials, String whoWeAre,
                         String view, String mission, String ourMotivation, String ourValues,
-                        String website, String email, String phone, String address,
-                        String otherSocialLinks)
+                        String website, String address)
   {
 
   }

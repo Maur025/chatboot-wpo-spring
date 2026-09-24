@@ -39,15 +39,6 @@ public class Company extends BaseEntity {
   @Column(name = "website")
   private String website;
 
-  @Column(name = "email")
-  private String email;
-
-  @Column(name = "phone")
-  private String phone;
-
   @Column(name = "address")
   private String address;
-
-  @Column(name = "other_social_links", columnDefinition = "TEXT")
-  private String otherSocialLinks;
 }

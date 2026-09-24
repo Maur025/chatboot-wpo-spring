@@ -32,10 +32,7 @@ public class CompanyHandlerServiceImpl implements CompanyHandlerService {
       .ourMotivation(request.ourMotivation())
       .ourValues(request.ourValues())
       .website(request.website())
-      .email(request.email())
-      .phone(request.phone())
       .address(request.address())
-      .otherSocialLinks(request.otherSocialLinks())
       .build());
 
     List<CompanyService> companyServiceListToCreate = companyServiceEntityMapper.toEntity(

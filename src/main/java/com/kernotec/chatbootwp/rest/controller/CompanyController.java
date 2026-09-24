@@ -2,7 +2,7 @@ package com.kernotec.chatbootwp.rest.controller;
 
 import com.kernotec.chatbootwp.jpa.entity.Company;
 import com.kernotec.chatbootwp.rest.ApiSpec.CompanySpec;
-import com.kernotec.chatbootwp.rest.dto.mapper.CompanyResponseMapper;
+import com.kernotec.chatbootwp.rest.mapper.CompanyResponseMapper;
 import com.kernotec.chatbootwp.rest.dto.request.CompanyCreateRequest;
 import com.kernotec.chatbootwp.rest.dto.response.CompanyResponse;
 import com.kernotec.chatbootwp.service.company.CompanyHandlerService;
