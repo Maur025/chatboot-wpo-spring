@@ -9,9 +9,7 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WhatsappMessageResponse(Boolean success,
-                                      @JsonProperty("messaging_product") String messagingProduct,
-                                      List<WpMessageContactResponse> contacts,
-                                      List<WpMessageMessageResponse> messages)
-{
+  @JsonProperty("messaging_product") String messagingProduct,
+  List<WpMessageContactResponse> contacts, List<WpMessageMessageResponse> messages) {
 
 }

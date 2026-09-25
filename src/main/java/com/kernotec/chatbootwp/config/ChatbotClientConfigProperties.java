@@ -12,5 +12,5 @@ import org.springframework.context.annotation.Configuration;
 @Setter
 public class ChatbotClientConfigProperties {
 
-    private ClientUsageTypeEnum mainAiClient;
+  private ClientUsageTypeEnum mainAiClient;
 }

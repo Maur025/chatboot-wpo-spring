@@ -7,7 +7,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpLocationRequest(String address, Double latitude, Double longitude, String name,
-                                String url)
-{
+  String url) {
 
 }

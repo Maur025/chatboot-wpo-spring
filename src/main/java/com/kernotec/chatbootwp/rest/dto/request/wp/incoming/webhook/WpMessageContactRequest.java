@@ -8,9 +8,7 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpMessageContactRequest(List<WpContactAddressRequest> addresses, String birthday,
-                                      List<WpContactEmailRequest> emails, WpContactNameRequest name,
-                                      WpContactOrgRequest org, List<WpContactPhoneRequest> phones,
-                                      List<WpContactUrlRequest> urls)
-{
+  List<WpContactEmailRequest> emails, WpContactNameRequest name, WpContactOrgRequest org,
+  List<WpContactPhoneRequest> phones, List<WpContactUrlRequest> urls) {
 
 }

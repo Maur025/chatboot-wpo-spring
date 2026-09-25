@@ -53,9 +53,6 @@ public class ChatClientModelConfig {
 
   private String getSystemPrompt() throws IOException {
     return systemPromptResource.getContentAsString(StandardCharsets.UTF_8)
-      .replace(
-        "{currentDate}", LocalDate.now()
-          .toString()
-      );
+      .replace("{currentDate}", LocalDate.now().toString());
   }
 }

@@ -32,9 +32,7 @@ public class ChatbotServiceImpl implements ChatbotService {
 
   @PostConstruct
   void init() {
-    instructionsTemplate = PromptTemplate.builder()
-      .resource(instructionsPrompt)
-      .build();
+    instructionsTemplate = PromptTemplate.builder().resource(instructionsPrompt).build();
   }
 
   @Override
@@ -45,23 +43,21 @@ public class ChatbotServiceImpl implements ChatbotService {
     List<Message> history = customChatMemory.get(fromIdentifier);
 
     try {
-      ChatClient chatClient = clientUsageSelector.getChatClient(
-        chatbotConfigProps.getMainAiClient());
+      ChatClient chatClient =
+        clientUsageSelector.getChatClient(chatbotConfigProps.getMainAiClient());
 
       return executeChatClient(chatClient, message, history);
     } catch (Exception ex) {
       log.warn(
         "Main model [{}] failed. Starting fallback strategy. Cause:{}",
-        chatbotConfigProps.getMainAiClient(), ex.getMessage()
-      );
+        chatbotConfigProps.getMainAiClient(), ex.getMessage());
 
       return fallbackOnChatError(message, history, ex);
     }
   }
 
   private String fallbackOnChatError(String message, List<Message> history,
-    Exception primaryException)
-  {
+    Exception primaryException) {
     List<ClientUsageTypeEnum> fallbackClients = Arrays.stream(ClientUsageTypeEnum.values())
       .filter(clientType -> clientType != chatbotConfigProps.getMainAiClient())
       .toList();
@@ -89,12 +85,7 @@ public class ChatbotServiceImpl implements ChatbotService {
     throw finalException;
   }
 
-  private String executeChatClient(ChatClient chatClient, String message, List<Message> history)
-  {
-    return chatClient.prompt()
-      .messages(history)
-      .user(message)
-      .call()
-      .content();
+  private String executeChatClient(ChatClient chatClient, String message, List<Message> history) {
+    return chatClient.prompt().messages(history).user(message).call().content();
   }
 }

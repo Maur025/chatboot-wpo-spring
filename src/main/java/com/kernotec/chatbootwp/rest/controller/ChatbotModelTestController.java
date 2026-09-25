@@ -18,12 +18,12 @@ import org.springframework.web.bind.annotation.RestController;
 @Profile({"dev"})
 public class ChatbotModelTestController {
 
-    private final ChatbotService chatbotService;
+  private final ChatbotService chatbotService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<String> chatTest(@RequestBody String query) {
+  @PostMapping
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<String> chatTest(@RequestBody String query) {
 
-        return ResponseEntity.ok(chatbotService.chat(query, "test-identifier"));
-    }
+    return ResponseEntity.ok(chatbotService.chat(query, "test-identifier"));
+  }
 }

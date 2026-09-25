@@ -21,57 +21,49 @@ import org.springframework.web.server.ResponseStatusException;
 @Slf4j
 public class WhatsappWebhookServiceImpl implements WhatsappWebhookService {
 
-    private final WpApiConfigProperties wpApiConfigProperties;
-    private final QueueTaskPublisher queueTaskPublisher;
+  private final WpApiConfigProperties wpApiConfigProperties;
+  private final QueueTaskPublisher queueTaskPublisher;
 
-    public String verifyWebhook(@Valid VerifyWebhookRequest request) {
-        if (!request.hubMode()
-            .equals("subscribe") || !request.hubVerifyToken()
-            .equals(wpApiConfigProperties.getWpVerifyToken()))
-        {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
-
-        log.info("Webhook verified successfully");
-        return request.hubChallenge();
+  public String verifyWebhook(@Valid VerifyWebhookRequest request) {
+    if (!request.hubMode().equals("subscribe")
+      || !request.hubVerifyToken().equals(wpApiConfigProperties.getWpVerifyToken())) {
+      throw new ResponseStatusException(HttpStatus.FORBIDDEN);
     }
 
-    public void handleWebhookEvent(HandleIncomingWebhookRequest request) {
-        log.info("Received a new webhook event");
+    log.info("Webhook verified successfully");
+    return request.hubChallenge();
+  }
 
-        if (request.entry()
-            .isEmpty())
-        {
-            log.debug("Nothing to process, entry is empty");
-            return;
-        }
+  public void handleWebhookEvent(HandleIncomingWebhookRequest request) {
+    log.info("Received a new webhook event");
 
-        for (WpChangeRequest change : request.entry()
-            .getFirst()
-            .changes()) {
-
-            List<WpMessageRequest> messages = Objects.requireNonNullElse(
-                change.value()
-                    .messages(), List.of()
-            );
-
-            for (WpMessageRequest message : messages) {
-
-                if (message.text() == null) {
-                    log.debug("Skipping message without text content, type={}", message.type());
-                    continue;
-                }
-
-                queueTaskPublisher.publish(TaskQueueDto.builder()
-                    .from(message.from())
-                    .fromUserId(message.fromUserId())
-                    .wamId(message.id())
-                    .timestamp(message.timestamp())
-                    .type(message.type())
-                    .body(message.text()
-                        .body())
-                    .build());
-            }
-        }
+    if (request.entry().isEmpty()) {
+      log.debug("Nothing to process, entry is empty");
+      return;
     }
+
+    for (WpChangeRequest change : request.entry().getFirst().changes()) {
+
+      List<WpMessageRequest> messages =
+        Objects.requireNonNullElse(change.value().messages(), List.of());
+
+      for (WpMessageRequest message : messages) {
+
+        if (message.text() == null) {
+          log.debug("Skipping message without text content, type={}", message.type());
+          continue;
+        }
+
+        queueTaskPublisher.publish(
+          TaskQueueDto.builder()
+            .from(message.from())
+            .fromUserId(message.fromUserId())
+            .wamId(message.id())
+            .timestamp(message.timestamp())
+            .type(message.type())
+            .body(message.text().body())
+            .build());
+      }
+    }
+  }
 }

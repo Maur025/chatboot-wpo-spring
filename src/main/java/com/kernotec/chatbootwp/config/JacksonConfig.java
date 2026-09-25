@@ -15,22 +15,22 @@ import org.springframework.context.annotation.Primary;
 @Configuration
 public class JacksonConfig {
 
-    @Bean
-    @Primary
-    @ConditionalOnMissingBean
-    public ObjectMapper objectMapper() {
-        var objectMapper = new ObjectMapper();
+  @Bean
+  @Primary
+  @ConditionalOnMissingBean
+  public ObjectMapper objectMapper() {
+    var objectMapper = new ObjectMapper();
 
-        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
+    objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
 
-        objectMapper.registerModule(new JavaTimeModule());
-        return objectMapper;
-    }
+    objectMapper.registerModule(new JavaTimeModule());
+    return objectMapper;
+  }
 
-    @Bean
-    public HibernatePropertiesCustomizer jsonFormatMapperCustomizer(ObjectMapper objectMapper) {
-        return hibernateProperties -> hibernateProperties.put(
-            AvailableSettings.JSON_FORMAT_MAPPER, new JacksonJsonFormatMapper(objectMapper));
-    }
+  @Bean
+  public HibernatePropertiesCustomizer jsonFormatMapperCustomizer(ObjectMapper objectMapper) {
+    return hibernateProperties -> hibernateProperties
+      .put(AvailableSettings.JSON_FORMAT_MAPPER, new JacksonJsonFormatMapper(objectMapper));
+  }
 }

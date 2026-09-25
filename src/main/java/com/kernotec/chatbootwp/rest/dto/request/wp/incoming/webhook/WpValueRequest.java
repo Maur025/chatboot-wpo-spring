@@ -10,9 +10,8 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpValueRequest(
-    @JsonProperty("messaging_product") MetaMessagingProductEnum messagingProduct,
-    WpMetadataRequest metadata, List<WpContactRequest> contacts, List<WpMessageRequest> messages,
-    List<WpStatusRequest> statuses)
-{
+  @JsonProperty("messaging_product") MetaMessagingProductEnum messagingProduct,
+  WpMetadataRequest metadata, List<WpContactRequest> contacts, List<WpMessageRequest> messages,
+  List<WpStatusRequest> statuses) {
 
 }

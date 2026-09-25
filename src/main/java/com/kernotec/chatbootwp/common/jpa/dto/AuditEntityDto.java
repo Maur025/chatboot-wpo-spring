@@ -8,8 +8,8 @@ import lombok.Setter;
 @Setter
 public class AuditEntityDto extends EntityDto {
 
-    private ZonedDateTime createdAt;
-    private String createdBy;
-    private ZonedDateTime updatedAt;
-    private String updatedBy;
+  private ZonedDateTime createdAt;
+  private String createdBy;
+  private ZonedDateTime updatedAt;
+  private String updatedBy;
 }

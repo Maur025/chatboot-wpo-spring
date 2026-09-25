@@ -18,19 +18,19 @@ import org.hibernate.annotations.OptimisticLock;
 @MappedSuperclass
 public abstract class BaseEntity implements Identifiable<UUID> {
 
-    @Id
-    @GeneratedValue
-    @Column(name = "id", nullable = false, columnDefinition = "uuid DEFAULT uuid_generate_v4()")
-    private UUID id;
+  @Id
+  @GeneratedValue
+  @Column(name = "id", nullable = false, columnDefinition = "uuid DEFAULT uuid_generate_v4()")
+  private UUID id;
 
-    @OptimisticLock(excluded = true)
-    @Column(name = "deleted", nullable = false, columnDefinition = "boolean default false")
-    private boolean deleted = false;
+  @OptimisticLock(excluded = true)
+  @Column(name = "deleted", nullable = false, columnDefinition = "boolean default false")
+  private boolean deleted = false;
 
-    @PrePersist
-    private void beforePersist() {
-        if (this.id == null) {
-            this.id = UUID.randomUUID();
-        }
+  @PrePersist
+  private void beforePersist() {
+    if (this.id == null) {
+      this.id = UUID.randomUUID();
     }
+  }
 }

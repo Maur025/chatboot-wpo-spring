@@ -16,11 +16,9 @@ public class CompanyServiceResponseTool {
 
   private final CompanyServiceToolService companyServiceToolService;
 
-  @Tool(
-    description = "Busca los servicios registrados para la empresa. Usar cuando el usuario pregunte por información relacionada a los servicios que ofrecen, o quiera conocer mas al respecto sobre los sevicios.")
-  public List<CompanyServiceResponse> getCompanyServiceData(@ToolParam(
-    description = "Palabra clave para la busqueda, acepta el nombre o la sigla de la empresa") String keyword)
-  {
+  @Tool(description = "Busca los servicios registrados para la empresa. Usar cuando el usuario pregunte por información relacionada a los servicios que ofrecen, o quiera conocer mas al respecto sobre los sevicios.")
+  public List<CompanyServiceResponse> getCompanyServiceData(
+    @ToolParam(description = "Palabra clave para la busqueda, acepta el nombre o la sigla de la empresa") String keyword) {
     log.info("Searching for company service data with keyword: {}", keyword);
 
     return companyServiceToolService.getCompanyServiceData(keyword);

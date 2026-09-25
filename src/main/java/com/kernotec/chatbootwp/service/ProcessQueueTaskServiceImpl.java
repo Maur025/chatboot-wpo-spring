@@ -16,52 +16,45 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class ProcessQueueTaskServiceImpl implements ProcessQueueTaskService {
 
-    private final WhatsappClientService whatsappClientService;
-    private final ChatbotService chatbotService;
-    private final ChatMessageService chatMessageService;
-    private final MessageService messageService;
+  private final WhatsappClientService whatsappClientService;
+  private final ChatbotService chatbotService;
+  private final ChatMessageService chatMessageService;
+  private final MessageService messageService;
 
-    @Override
-    public void processTask(TaskQueueDto task) {
-        if (task.body() == null || task.body()
-            .isEmpty())
-        {
-            log.warn("Task body is empty, skipping processing for task {}", task);
-            return;
-        }
-
-        if (messageService.findByWamId(task.wamId())
-            .isPresent())
-        {
-            log.warn(
-                "Message with wamId {} already exists, skipping processing for task {}",
-                task.wamId(), task
-            );
-            return;
-        }
-
-        chatMessageService.persistMessage(
-            task, MessageTypeEnum.INCOMING, MetaMessageStatusEnum.delivered);
-
-        whatsappClientService.markMessageAsReadAndTyping(task.wamId());
-
-        String response = chatbotService.chat(task.body(), task.from());
-
-        log.info("Response from chatbot service: {}", response);
-
-        WhatsappMessageRequest whatsappMessageSent = whatsappClientService.sendTextMessage(
-            task.from(), response);
-
-        chatMessageService.persistMessage(
-            TaskQueueDto.builder()
-                .from(whatsappMessageSent.to())
-                .wamId(whatsappMessageSent.messageId())
-                .body(whatsappMessageSent.text()
-                    .body())
-                .timestamp(String.valueOf(Instant.now()
-                    .getEpochSecond()))
-                .type(whatsappMessageSent.type())
-                .build(), MessageTypeEnum.OUTGOING, MetaMessageStatusEnum.sent
-        );
+  @Override
+  public void processTask(TaskQueueDto task) {
+    if (task.body() == null || task.body().isEmpty()) {
+      log.warn("Task body is empty, skipping processing for task {}", task);
+      return;
     }
+
+    if (messageService.findByWamId(task.wamId()).isPresent()) {
+      log.warn(
+        "Message with wamId {} already exists, skipping processing for task {}", task.wamId(),
+        task);
+      return;
+    }
+
+    chatMessageService
+      .persistMessage(task, MessageTypeEnum.INCOMING, MetaMessageStatusEnum.delivered);
+
+    whatsappClientService.markMessageAsReadAndTyping(task.wamId());
+
+    String response = chatbotService.chat(task.body(), task.from());
+
+    log.info("Response from chatbot service: {}", response);
+
+    WhatsappMessageRequest whatsappMessageSent =
+      whatsappClientService.sendTextMessage(task.from(), response);
+
+    chatMessageService.persistMessage(
+      TaskQueueDto.builder()
+        .from(whatsappMessageSent.to())
+        .wamId(whatsappMessageSent.messageId())
+        .body(whatsappMessageSent.text().body())
+        .timestamp(String.valueOf(Instant.now().getEpochSecond()))
+        .type(whatsappMessageSent.type())
+        .build(),
+      MessageTypeEnum.OUTGOING, MetaMessageStatusEnum.sent);
+  }
 }

@@ -5,5 +5,5 @@ import org.springframework.ai.chat.client.ChatClient;
 
 public interface ClientUsageSelector {
 
-    ChatClient getChatClient(ClientUsageTypeEnum modelToUse);
+  ChatClient getChatClient(ClientUsageTypeEnum modelToUse);
 }

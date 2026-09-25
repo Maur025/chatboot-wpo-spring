@@ -8,10 +8,7 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpContactNameRequest(@JsonProperty("formatted_name") String formattedName,
-                                   @JsonProperty("first_name") String firstName,
-                                   @JsonProperty("last_name") String lastName,
-                                   @JsonProperty("middle_name") String middleName, String suffix,
-                                   String prefix)
-{
+  @JsonProperty("first_name") String firstName, @JsonProperty("last_name") String lastName,
+  @JsonProperty("middle_name") String middleName, String suffix, String prefix) {
 
 }

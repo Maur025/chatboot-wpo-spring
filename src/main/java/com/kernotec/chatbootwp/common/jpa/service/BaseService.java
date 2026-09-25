@@ -12,29 +12,29 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public interface BaseService<T extends Identifiable<K>, K extends Serializable> {
 
-    T save(T entity);
+  T save(T entity);
 
-    List<T> saveAll(List<T> entities);
+  List<T> saveAll(List<T> entities);
 
-    boolean existsById(@NotNull K id);
+  boolean existsById(@NotNull K id);
 
-    Optional<T> findById(@NotNull K id);
+  Optional<T> findById(@NotNull K id);
 
-    T findByIdThrow(K id);
+  T findByIdThrow(K id);
 
-    List<T> findAll();
+  List<T> findAll();
 
-    List<T> findAllById(Iterable<K> ids);
+  List<T> findAllById(Iterable<K> ids);
 
-    Page<T> findAll(Pageable pageable);
+  Page<T> findAll(Pageable pageable);
 
-    long count();
+  long count();
 
-    void deleteById(@NotNull K id);
+  void deleteById(@NotNull K id);
 
-    void delete(@NotNull T entity);
+  void delete(@NotNull T entity);
 
-    void deleteAllById(List<K> ids);
+  void deleteAllById(List<K> ids);
 
-    void deleteAll(List<T> entities);
+  void deleteAll(List<T> entities);
 }

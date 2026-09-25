@@ -13,19 +13,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class ChatService extends BaseServiceImpl<Chat, UUID> {
 
-    private final ChatRepository repository;
+  private final ChatRepository repository;
 
-    @Override
-    protected String resourceName() {
-        return "Chat";
-    }
+  @Override
+  protected String resourceName() {
+    return "Chat";
+  }
 
-    @Override
-    protected BaseRepository<Chat, UUID> repository() {
-        return repository;
-    }
+  @Override
+  protected BaseRepository<Chat, UUID> repository() {
+    return repository;
+  }
 
-    public Optional<Chat> findByFromIdentifier(String fromIdentifier) {
-        return repository.findByFromIdentifier(fromIdentifier);
-    }
+  public Optional<Chat> findByFromIdentifier(String fromIdentifier) {
+    return repository.findByFromIdentifier(fromIdentifier);
+  }
 }

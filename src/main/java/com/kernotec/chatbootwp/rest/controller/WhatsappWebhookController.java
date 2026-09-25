@@ -22,32 +22,30 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class WhatsappWebhookController {
 
-    private final WhatsappWebhookService whatsappWebhookService;
+  private final WhatsappWebhookService whatsappWebhookService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<HandleIncomingWebhookResponse> handleIncomingWebhook(
-        @Valid @RequestBody HandleIncomingWebhookRequest request)
-    {
-        whatsappWebhookService.handleWebhookEvent(request);
+  @PostMapping
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<HandleIncomingWebhookResponse> handleIncomingWebhook(
+    @Valid @RequestBody HandleIncomingWebhookRequest request) {
+    whatsappWebhookService.handleWebhookEvent(request);
 
-        return ResponseEntity.ok(HandleIncomingWebhookResponse.builder()
-            .status("EVENT_RECEIVED")
-            .build());
-    }
+    return ResponseEntity
+      .ok(HandleIncomingWebhookResponse.builder().status("EVENT_RECEIVED").build());
+  }
 
-    @GetMapping
-    @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<String> verifyWebhook(@RequestParam("hub.mode") String hubMode,
-        @RequestParam("hub.challenge") String hubChallenge,
-        @RequestParam("hub.verify_token") String hubVerifyToken)
-    {
-        String challenge = whatsappWebhookService.verifyWebhook(VerifyWebhookRequest.builder()
-            .hubMode(hubMode)
-            .hubChallenge(hubChallenge)
-            .hubVerifyToken(hubVerifyToken)
-            .build());
+  @GetMapping
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<String> verifyWebhook(@RequestParam("hub.mode") String hubMode,
+    @RequestParam("hub.challenge") String hubChallenge,
+    @RequestParam("hub.verify_token") String hubVerifyToken) {
+    String challenge = whatsappWebhookService.verifyWebhook(
+      VerifyWebhookRequest.builder()
+        .hubMode(hubMode)
+        .hubChallenge(hubChallenge)
+        .hubVerifyToken(hubVerifyToken)
+        .build());
 
-        return ResponseEntity.ok(challenge);
-    }
+    return ResponseEntity.ok(challenge);
+  }
 }

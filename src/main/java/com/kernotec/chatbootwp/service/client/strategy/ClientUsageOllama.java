@@ -9,15 +9,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ClientUsageOllama implements ClientUsageStrategy {
 
-    private final ChatClient ollamaClient;
+  private final ChatClient ollamaClient;
 
-    @Override
-    public ChatClient getChatClient() {
-        return ollamaClient;
-    }
+  @Override
+  public ChatClient getChatClient() {
+    return ollamaClient;
+  }
 
-    @Override
-    public ClientUsageTypeEnum getClientType() {
-        return ClientUsageTypeEnum.OLLAMA;
-    }
+  @Override
+  public ClientUsageTypeEnum getClientType() {
+    return ClientUsageTypeEnum.OLLAMA;
+  }
 }

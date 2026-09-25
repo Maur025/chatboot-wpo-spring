@@ -26,167 +26,155 @@ import org.mockito.Mock;
 
 class ProcessQueueTaskServiceImplTests extends UnitTest {
 
-    private static final String FROM = "5511999999999";
-    private static final String FROM_USER_ID = "user-1";
-    private static final String WAM_ID = "wamid-1";
-    private static final String TIMESTAMP = "1234567890";
-    private static final MetaMessageTypeEnum TYPE = MetaMessageTypeEnum.text;
-    private static final String BODY = "Hello World";
-    private static final String CHATBOT_RESPONSE = "Chatbot response";
+  private static final String FROM = "5511999999999";
+  private static final String FROM_USER_ID = "user-1";
+  private static final String WAM_ID = "wamid-1";
+  private static final String TIMESTAMP = "1234567890";
+  private static final MetaMessageTypeEnum TYPE = MetaMessageTypeEnum.text;
+  private static final String BODY = "Hello World";
+  private static final String CHATBOT_RESPONSE = "Chatbot response";
 
-    @Mock
-    private WhatsappClientService whatsappClientService;
+  @Mock
+  private WhatsappClientService whatsappClientService;
 
-    @Mock
-    private ChatbotService chatbotService;
+  @Mock
+  private ChatbotService chatbotService;
 
-    @Mock
-    private ChatMessageService chatMessageService;
+  @Mock
+  private ChatMessageService chatMessageService;
 
-    @Mock
-    private MessageService messageService;
+  @Mock
+  private MessageService messageService;
 
-    @InjectMocks
-    private ProcessQueueTaskServiceImpl processQueueTaskService;
+  @InjectMocks
+  private ProcessQueueTaskServiceImpl processQueueTaskService;
 
-    static Stream<Arguments> invalidBodyCases() {
-        return Stream.of(Arguments.of((String) null), Arguments.of(""));
-    }
+  static Stream<Arguments> invalidBodyCases() {
+    return Stream.of(Arguments.of((String) null), Arguments.of(""));
+  }
 
-    @BeforeEach
-    void setUpChatbot() {
-        given(chatbotService.chat(any(), any())).willReturn(CHATBOT_RESPONSE);
-        given(messageService.findByWamId(any())).willReturn(Optional.empty());
-        given(whatsappClientService.sendTextMessage(any(), any())).willReturn(
-            WhatsappMessageRequest.createTextMessage(FROM, CHATBOT_RESPONSE));
+  @BeforeEach
+  void setUpChatbot() {
+    given(chatbotService.chat(any(), any())).willReturn(CHATBOT_RESPONSE);
+    given(messageService.findByWamId(any())).willReturn(Optional.empty());
+    given(whatsappClientService.sendTextMessage(any(), any()))
+      .willReturn(WhatsappMessageRequest.createTextMessage(FROM, CHATBOT_RESPONSE));
+  }
+
+  @Nested
+  class ProcessTask {
+
+    @Nested
+    class ShouldSkipProcessing {
+
+      @ParameterizedTest
+      @MethodSource("com.kernotec.chatbootwp.service.ProcessQueueTaskServiceImplTests#invalidBodyCases")
+      void givenInvalidBody_thenSkipsProcessing(String body) {
+        // given
+        TaskQueueDto task = TaskQueueDto.builder()
+          .from(FROM)
+          .fromUserId(FROM_USER_ID)
+          .wamId(WAM_ID)
+          .timestamp(TIMESTAMP)
+          .type(TYPE)
+          .body(body)
+          .build();
+
+        // when
+        processQueueTaskService.processTask(task);
+
+        // then
+        then(whatsappClientService).should(never()).markMessageAsReadAndTyping(any());
+        then(whatsappClientService).should(never()).sendTextMessage(any(), any());
+        then(chatbotService).should(never()).chat(any(), any());
+      }
     }
 
     @Nested
-    class ProcessTask {
+    class ShouldProcessTask {
 
-        @Nested
-        class ShouldSkipProcessing {
+      @Test
+      void givenValidTask_thenMarksAsReadSendsResponse() {
+        // given
+        TaskQueueDto task = TaskQueueDto.builder()
+          .from(FROM)
+          .fromUserId(FROM_USER_ID)
+          .wamId(WAM_ID)
+          .timestamp(TIMESTAMP)
+          .type(TYPE)
+          .body(BODY)
+          .build();
 
-            @ParameterizedTest
-            @MethodSource(
-                "com.kernotec.chatbootwp.service.ProcessQueueTaskServiceImplTests#invalidBodyCases")
-            void givenInvalidBody_thenSkipsProcessing(String body) {
-                // given
-                TaskQueueDto task = TaskQueueDto.builder()
-                    .from(FROM)
-                    .fromUserId(FROM_USER_ID)
-                    .wamId(WAM_ID)
-                    .timestamp(TIMESTAMP)
-                    .type(TYPE)
-                    .body(body)
-                    .build();
+        // when
+        processQueueTaskService.processTask(task);
 
-                // when
-                processQueueTaskService.processTask(task);
+        // then
+        then(whatsappClientService).should(times(1)).markMessageAsReadAndTyping(WAM_ID);
+        then(chatbotService).should(times(1)).chat(BODY, FROM);
+        then(whatsappClientService).should(times(1)).sendTextMessage(FROM, CHATBOT_RESPONSE);
+      }
 
-                // then
-                then(whatsappClientService).should(never())
-                    .markMessageAsReadAndTyping(any());
-                then(whatsappClientService).should(never())
-                    .sendTextMessage(any(), any());
-                then(chatbotService).should(never())
-                    .chat(any(), any());
-            }
-        }
+      @Test
+      void givenValidTask_thenPassesCorrectArgumentsToChatbot() {
+        // given
+        TaskQueueDto task = TaskQueueDto.builder()
+          .from(FROM)
+          .fromUserId(FROM_USER_ID)
+          .wamId(WAM_ID)
+          .timestamp(TIMESTAMP)
+          .type(TYPE)
+          .body("What is the weather?")
+          .build();
 
-        @Nested
-        class ShouldProcessTask {
+        // when
+        processQueueTaskService.processTask(task);
 
-            @Test
-            void givenValidTask_thenMarksAsReadSendsResponse() {
-                // given
-                TaskQueueDto task = TaskQueueDto.builder()
-                    .from(FROM)
-                    .fromUserId(FROM_USER_ID)
-                    .wamId(WAM_ID)
-                    .timestamp(TIMESTAMP)
-                    .type(TYPE)
-                    .body(BODY)
-                    .build();
+        // then
+        then(chatbotService).should(times(1)).chat(eq("What is the weather?"), eq(FROM));
+      }
 
-                // when
-                processQueueTaskService.processTask(task);
+      @Test
+      void givenValidTask_thenSendsChatbotResponseToCorrectRecipient() {
+        // given
+        String customResponse = "Custom response";
+        given(chatbotService.chat(any(), any())).willReturn(customResponse);
 
-                // then
-                then(whatsappClientService).should(times(1))
-                    .markMessageAsReadAndTyping(WAM_ID);
-                then(chatbotService).should(times(1))
-                    .chat(BODY, FROM);
-                then(whatsappClientService).should(times(1))
-                    .sendTextMessage(FROM, CHATBOT_RESPONSE);
-            }
+        TaskQueueDto task = TaskQueueDto.builder()
+          .from(FROM)
+          .fromUserId(FROM_USER_ID)
+          .wamId(WAM_ID)
+          .timestamp(TIMESTAMP)
+          .type(TYPE)
+          .body(BODY)
+          .build();
 
-            @Test
-            void givenValidTask_thenPassesCorrectArgumentsToChatbot() {
-                // given
-                TaskQueueDto task = TaskQueueDto.builder()
-                    .from(FROM)
-                    .fromUserId(FROM_USER_ID)
-                    .wamId(WAM_ID)
-                    .timestamp(TIMESTAMP)
-                    .type(TYPE)
-                    .body("What is the weather?")
-                    .build();
+        // when
+        processQueueTaskService.processTask(task);
 
-                // when
-                processQueueTaskService.processTask(task);
+        // then
+        then(whatsappClientService).should(times(1)).sendTextMessage(eq(FROM), eq(customResponse));
+      }
 
-                // then
-                then(chatbotService).should(times(1))
-                    .chat(eq("What is the weather?"), eq(FROM));
-            }
+      @Test
+      void givenValidTask_thenMarkAsReadBeforeSendingMessage() {
+        // given
+        TaskQueueDto task = TaskQueueDto.builder()
+          .from(FROM)
+          .fromUserId(FROM_USER_ID)
+          .wamId(WAM_ID)
+          .timestamp(TIMESTAMP)
+          .type(TYPE)
+          .body(BODY)
+          .build();
 
-            @Test
-            void givenValidTask_thenSendsChatbotResponseToCorrectRecipient() {
-                // given
-                String customResponse = "Custom response";
-                given(chatbotService.chat(any(), any())).willReturn(customResponse);
+        // when
+        processQueueTaskService.processTask(task);
 
-                TaskQueueDto task = TaskQueueDto.builder()
-                    .from(FROM)
-                    .fromUserId(FROM_USER_ID)
-                    .wamId(WAM_ID)
-                    .timestamp(TIMESTAMP)
-                    .type(TYPE)
-                    .body(BODY)
-                    .build();
-
-                // when
-                processQueueTaskService.processTask(task);
-
-                // then
-                then(whatsappClientService).should(times(1))
-                    .sendTextMessage(eq(FROM), eq(customResponse));
-            }
-
-            @Test
-            void givenValidTask_thenMarkAsReadBeforeSendingMessage() {
-                // given
-                TaskQueueDto task = TaskQueueDto.builder()
-                    .from(FROM)
-                    .fromUserId(FROM_USER_ID)
-                    .wamId(WAM_ID)
-                    .timestamp(TIMESTAMP)
-                    .type(TYPE)
-                    .body(BODY)
-                    .build();
-
-                // when
-                processQueueTaskService.processTask(task);
-
-                // then
-                then(whatsappClientService).should(times(1))
-                    .markMessageAsReadAndTyping(WAM_ID);
-                then(chatbotService).should(times(1))
-                    .chat(BODY, FROM);
-                then(whatsappClientService).should(times(1))
-                    .sendTextMessage(FROM, CHATBOT_RESPONSE);
-            }
-        }
+        // then
+        then(whatsappClientService).should(times(1)).markMessageAsReadAndTyping(WAM_ID);
+        then(chatbotService).should(times(1)).chat(BODY, FROM);
+        then(whatsappClientService).should(times(1)).sendTextMessage(FROM, CHATBOT_RESPONSE);
+      }
     }
+  }
 }

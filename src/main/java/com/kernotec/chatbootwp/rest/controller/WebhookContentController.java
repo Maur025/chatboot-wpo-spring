@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping(path = "/")
 public class WebhookContentController {
 
-    @GetMapping("privacy-policy")
-    public String privacyPolicy() {
-        return "forward:/index.html";
-    }
+  @GetMapping("privacy-policy")
+  public String privacyPolicy() {
+    return "forward:/index.html";
+  }
 }

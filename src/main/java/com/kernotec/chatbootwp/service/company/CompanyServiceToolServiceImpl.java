@@ -26,9 +26,8 @@ public class CompanyServiceToolServiceImpl implements CompanyServiceToolService 
       return List.of();
     }
 
-    List<com.kernotec.chatbootwp.jpa.entity.CompanyService> companyServiceList = companyServiceService.findByCompanyId(
-      companyOptional.get()
-        .getId());
+    List<com.kernotec.chatbootwp.jpa.entity.CompanyService> companyServiceList =
+      companyServiceService.findByCompanyId(companyOptional.get().getId());
 
     return companyServiceResponseMapper.toResponse(companyServiceList);
   }

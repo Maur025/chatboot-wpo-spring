@@ -8,8 +8,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpStatusErrorRequest(Integer code, String title, String message,
-                                   @JsonProperty("error_data") WpStatusErrorDataRequest errorData,
-                                   String href)
-{
+  @JsonProperty("error_data") WpStatusErrorDataRequest errorData, String href) {
 
 }

@@ -7,8 +7,8 @@ import lombok.Builder;
 
 @Builder
 @JsonInclude(Include.NON_NULL)
-public record WpStatusConversationRequest(String id, @JsonProperty(
-    "expiration_timestamp") String expirationTimestamp, WpStatusConversationOriginRequest origin)
-{
+public record WpStatusConversationRequest(String id,
+  @JsonProperty("expiration_timestamp") String expirationTimestamp,
+  WpStatusConversationOriginRequest origin) {
 
 }

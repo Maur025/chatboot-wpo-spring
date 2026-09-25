@@ -15,39 +15,37 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CustomChatMemory implements ChatMemory {
 
-    private static final int CONTEXT_HOURS = 24;
-    private final MessageService messageService;
+  private static final int CONTEXT_HOURS = 24;
+  private final MessageService messageService;
 
-    @Override
-    public void add(String conversationId, List<Message> messages) {
+  @Override
+  public void add(String conversationId, List<Message> messages) {
 
-    }
+  }
 
-    @Override
-    public List<Message> get(String conversationId) {
-        long startTime = getStartTime();
+  @Override
+  public List<Message> get(String conversationId) {
+    long startTime = getStartTime();
 
-        List<com.kernotec.chatbootwp.jpa.entity.Message> dbMessages = messageService.findByFromIdentifierAndTimestamp(
-            conversationId, startTime);
+    List<com.kernotec.chatbootwp.jpa.entity.Message> dbMessages =
+      messageService.findByFromIdentifierAndTimestamp(conversationId, startTime);
 
-        return dbMessages.stream()
-            .map(this::mapToSpringAiMessage)
-            .toList();
-    }
+    return dbMessages.stream().map(this::mapToSpringAiMessage).toList();
+  }
 
-    @Override
-    public void clear(String conversationId) {
+  @Override
+  public void clear(String conversationId) {
 
-    }
+  }
 
-    private long getStartTime() {
-        return TimestampUtil.getCurrentTimestamp() - TimestampUtil.getHourAsSeconds(CONTEXT_HOURS);
-    }
+  private long getStartTime() {
+    return TimestampUtil.getCurrentTimestamp() - TimestampUtil.getHourAsSeconds(CONTEXT_HOURS);
+  }
 
-    private Message mapToSpringAiMessage(com.kernotec.chatbootwp.jpa.entity.Message entity) {
-        return switch (entity.getMessageType()) {
-            case INCOMING -> new UserMessage(entity.getBody());
-            case OUTGOING -> new AssistantMessage(entity.getBody());
-        };
-    }
+  private Message mapToSpringAiMessage(com.kernotec.chatbootwp.jpa.entity.Message entity) {
+    return switch (entity.getMessageType()) {
+      case INCOMING -> new UserMessage(entity.getBody());
+      case OUTGOING -> new AssistantMessage(entity.getBody());
+    };
+  }
 }

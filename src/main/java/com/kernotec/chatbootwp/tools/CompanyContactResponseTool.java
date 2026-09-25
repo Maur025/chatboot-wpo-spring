@@ -16,11 +16,9 @@ public class CompanyContactResponseTool {
 
   private final CompanyContactToolService companyContactToolService;
 
-  @Tool(
-    description = "Busca los contactos y redes sociales registrados para una empresa. Usar cuando el usuario pregunte por información de contacto o solicite el enlace/dirección de alguna red social.")
-  public List<CompanyContactResponse> getCompanyContactData(@ToolParam(
-    description = "Palabra clave para la busqueda, acepta el nombre o la sigla de la empresa") String keyword)
-  {
+  @Tool(description = "Busca los contactos y redes sociales registrados para una empresa. Usar cuando el usuario pregunte por información de contacto o solicite el enlace/dirección de alguna red social.")
+  public List<CompanyContactResponse> getCompanyContactData(
+    @ToolParam(description = "Palabra clave para la busqueda, acepta el nombre o la sigla de la empresa") String keyword) {
     log.info("Searching for company contact data with keyword: {}", keyword);
 
     return companyContactToolService.getCompanyContactData(keyword);

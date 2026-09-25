@@ -8,8 +8,7 @@ import lombok.Builder;
 
 @Builder
 @JsonInclude(Include.NON_NULL)
-public record WpStatusPricingRequest(Boolean billable, @JsonProperty(
-    "pricing_model") MetaPricingModelEnum pricingModel, String category)
-{
+public record WpStatusPricingRequest(Boolean billable,
+  @JsonProperty("pricing_model") MetaPricingModelEnum pricingModel, String category) {
 
 }

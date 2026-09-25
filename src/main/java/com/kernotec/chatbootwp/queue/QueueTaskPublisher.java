@@ -9,11 +9,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class QueueTaskPublisher {
 
-    private final RabbitTemplate rabbitTemplate;
-    private final RabbitMqConfigProperties configProperties;
+  private final RabbitTemplate rabbitTemplate;
+  private final RabbitMqConfigProperties configProperties;
 
-    public void publish(Object payload) {
-        rabbitTemplate.convertAndSend(
-            configProperties.getMainExchange(), configProperties.getRoutingKey(), payload);
-    }
+  public void publish(Object payload) {
+    rabbitTemplate.convertAndSend(
+      configProperties.getMainExchange(), configProperties.getRoutingKey(), payload);
+  }
 }

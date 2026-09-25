@@ -14,9 +14,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "company_contacts",
-       uniqueConstraints = @UniqueConstraint(name = "uk_company_id_value",
-                                             columnNames = {"company_id", "value"}))
+@Table(name = "company_contacts", uniqueConstraints = @UniqueConstraint(name = "uk_company_id_value", columnNames = {
+  "company_id", "value"}))
 public class CompanyContact extends BaseEntity {
 
   @Column(name = "company_id", nullable = false)

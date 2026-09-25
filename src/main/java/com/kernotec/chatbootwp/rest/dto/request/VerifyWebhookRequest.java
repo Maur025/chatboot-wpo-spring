@@ -6,8 +6,6 @@ import lombok.Builder;
 
 @Builder
 public record VerifyWebhookRequest(@NotNull @NotBlank String hubMode,
-                                   @NotNull @NotBlank String hubChallenge,
-                                   @NotNull @NotBlank String hubVerifyToken)
-{
+  @NotNull @NotBlank String hubChallenge, @NotNull @NotBlank String hubVerifyToken) {
 
 }

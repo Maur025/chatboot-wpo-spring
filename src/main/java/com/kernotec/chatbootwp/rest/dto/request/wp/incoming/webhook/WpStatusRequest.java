@@ -10,10 +10,8 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpStatusRequest(String id, MetaMessageStatusEnum status, String timestamp,
-                              @JsonProperty("recipient_id") String recipientId,
-                              @JsonProperty("group_id") String groupId,
-                              WpStatusConversationRequest conversation,
-                              WpStatusPricingRequest pricing, List<WpStatusErrorRequest> errors)
-{
+  @JsonProperty("recipient_id") String recipientId, @JsonProperty("group_id") String groupId,
+  WpStatusConversationRequest conversation, WpStatusPricingRequest pricing,
+  List<WpStatusErrorRequest> errors) {
 
 }

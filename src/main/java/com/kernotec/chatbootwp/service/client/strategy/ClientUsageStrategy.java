@@ -5,7 +5,7 @@ import org.springframework.ai.chat.client.ChatClient;
 
 public interface ClientUsageStrategy {
 
-    ChatClient getChatClient();
+  ChatClient getChatClient();
 
-    ClientUsageTypeEnum getClientType();
+  ClientUsageTypeEnum getClientType();
 }

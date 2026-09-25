@@ -8,15 +8,15 @@ import org.mockito.MockitoAnnotations;
 @Tag("UnitTests")
 public abstract class UnitTest {
 
-    private AutoCloseable closeable;
+  private AutoCloseable closeable;
 
-    @BeforeEach
-    public void setUp() {
-        closeable = MockitoAnnotations.openMocks(this);
-    }
+  @BeforeEach
+  public void setUp() {
+    closeable = MockitoAnnotations.openMocks(this);
+  }
 
-    @AfterEach
-    public void tearDown() throws Exception {
-        closeable.close();
-    }
+  @AfterEach
+  public void tearDown() throws Exception {
+    closeable.close();
+  }
 }

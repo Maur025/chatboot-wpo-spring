@@ -12,17 +12,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class ClientUsageSelectorImpl implements ClientUsageSelector {
 
-    private final Map<ClientUsageTypeEnum, ClientUsageStrategy> availableModels;
+  private final Map<ClientUsageTypeEnum, ClientUsageStrategy> availableModels;
 
-    public ClientUsageSelectorImpl(List<ClientUsageStrategy> modelUsageStrategies) {
+  public ClientUsageSelectorImpl(List<ClientUsageStrategy> modelUsageStrategies) {
 
-        this.availableModels = modelUsageStrategies.stream()
-            .collect(Collectors.toMap(ClientUsageStrategy::getClientType, strategy -> strategy));
-    }
+    this.availableModels = modelUsageStrategies.stream()
+      .collect(Collectors.toMap(ClientUsageStrategy::getClientType, strategy -> strategy));
+  }
 
-    public ChatClient getChatClient(ClientUsageTypeEnum modelToUse) {
-        return Optional.ofNullable(availableModels.get(modelToUse)
-                .getChatClient())
-            .orElseThrow(() -> new IllegalArgumentException("Model not found: " + modelToUse));
-    }
+  public ChatClient getChatClient(ClientUsageTypeEnum modelToUse) {
+    return Optional.ofNullable(availableModels.get(modelToUse).getChatClient())
+      .orElseThrow(() -> new IllegalArgumentException("Model not found: " + modelToUse));
+  }
 }

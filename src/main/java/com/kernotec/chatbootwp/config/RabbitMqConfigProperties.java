@@ -11,11 +11,11 @@ import org.springframework.context.annotation.Configuration;
 @Setter
 public class RabbitMqConfigProperties {
 
-    private String mainQueue;
-    private String mainExchange;
-    private String routingKey;
+  private String mainQueue;
+  private String mainExchange;
+  private String routingKey;
 
-    private String dlqQueue;
-    private String dlqExchange;
-    private String dlqRoutingKey;
+  private String dlqQueue;
+  private String dlqExchange;
+  private String dlqRoutingKey;
 }

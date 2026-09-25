@@ -23,27 +23,27 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @EntityListeners({AuditingEntityListener.class})
 public abstract class BaseAuditEntity extends BaseEntity {
 
-    @OptimisticLock(excluded = true)
-    @CreatedDate
-    @Column(name = "created_at", nullable = false)
-    private Instant createdAt;
+  @OptimisticLock(excluded = true)
+  @CreatedDate
+  @Column(name = "created_at", nullable = false)
+  private Instant createdAt;
 
-    @OptimisticLock(excluded = true)
-    @CreatedBy
-    @Column(name = "created_by")
-    private String createdBy;
+  @OptimisticLock(excluded = true)
+  @CreatedBy
+  @Column(name = "created_by")
+  private String createdBy;
 
-    @OptimisticLock(excluded = true)
-    @LastModifiedDate
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
+  @OptimisticLock(excluded = true)
+  @LastModifiedDate
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
 
-    @OptimisticLock(excluded = true)
-    @LastModifiedBy
-    @Column(name = "updated_by")
-    private String updatedBy;
+  @OptimisticLock(excluded = true)
+  @LastModifiedBy
+  @Column(name = "updated_by")
+  private String updatedBy;
 
-    @Version
-    @Column(name = "version", nullable = false, columnDefinition = "bigint default 0")
-    private Long version = 0L;
+  @Version
+  @Column(name = "version", nullable = false, columnDefinition = "bigint default 0")
+  private Long version = 0L;
 }

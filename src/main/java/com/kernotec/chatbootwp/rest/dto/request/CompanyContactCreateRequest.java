@@ -9,7 +9,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record CompanyContactCreateRequest(UUID companyId, @NotNull String label,
-                                          @NotNull String value, @NotNull String type)
-{
+  @NotNull String value, @NotNull String type) {
 
 }

@@ -12,14 +12,14 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface MessageRepository extends BaseRepository<Message, UUID> {
 
-    Optional<Message> findByWamId(String wamId);
+  Optional<Message> findByWamId(String wamId);
 
-    @Query("""
-        SELECT m FROM Message m
-        WHERE m.chat.fromIdentifier = :fromIdentifier
-        AND m.timestamp >= :startTime
-        ORDER BY m.timestamp ASC
-        """)
-    List<Message> findByFromIdentifierAndTimestamp(@Param("fromIdentifier") String fromIdentifier,
-        @Param("startTime") Long startTime);
+  @Query("""
+    SELECT m FROM Message m
+    WHERE m.chat.fromIdentifier = :fromIdentifier
+    AND m.timestamp >= :startTime
+    ORDER BY m.timestamp ASC
+    """)
+  List<Message> findByFromIdentifierAndTimestamp(@Param("fromIdentifier") String fromIdentifier,
+    @Param("startTime") Long startTime);
 }

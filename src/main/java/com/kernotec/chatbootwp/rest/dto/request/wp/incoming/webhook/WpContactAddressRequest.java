@@ -8,8 +8,7 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpContactAddressRequest(String city, String country,
-                                      @JsonProperty("country_code") String countryCode,
-                                      String state, String street, String type, String zip)
-{
+  @JsonProperty("country_code") String countryCode, String state, String street, String type,
+  String zip) {
 
 }

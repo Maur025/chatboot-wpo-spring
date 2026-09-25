@@ -9,16 +9,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ClientUsageOpenAi implements ClientUsageStrategy {
 
-    private final ChatClient openAiClient;
+  private final ChatClient openAiClient;
 
-    @Override
-    public ChatClient getChatClient() {
-        return openAiClient;
-    }
+  @Override
+  public ChatClient getChatClient() {
+    return openAiClient;
+  }
 
-    @Override
-    public ClientUsageTypeEnum getClientType() {
-        return ClientUsageTypeEnum.OPENAI;
-    }
+  @Override
+  public ClientUsageTypeEnum getClientType() {
+    return ClientUsageTypeEnum.OPENAI;
+  }
 }
-

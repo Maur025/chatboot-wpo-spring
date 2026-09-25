@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
 @Service
-public class CompanyCreateCmd extends
-  AbstractTransactionalRequiredCommand<CompanyCreateCmd.Request, Company>
-{
+public class CompanyCreateCmd
+  extends
+    AbstractTransactionalRequiredCommand<CompanyCreateCmd.Request, Company> {
 
   private final CompanyService companyService;
 
@@ -35,9 +35,8 @@ public class CompanyCreateCmd extends
 
   @Builder
   public record Request(@NotNull String name, @NotNull String initials, String whoWeAre,
-                        String view, String mission, String ourMotivation, String ourValues,
-                        String website, String address)
-  {
+    String view, String mission, String ourMotivation, String ourValues, String website,
+    String address) {
 
   }
 }

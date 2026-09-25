@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ChatRepository extends BaseRepository<Chat, UUID> {
 
-    Optional<Chat> findByFromIdentifier(String fromIdentifier);
+  Optional<Chat> findByFromIdentifier(String fromIdentifier);
 }

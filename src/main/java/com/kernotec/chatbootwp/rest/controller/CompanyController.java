@@ -27,8 +27,7 @@ public class CompanyController {
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public ResponseEntity<CompanyResponse> createCompany(
-    @RequestBody @Valid CompanyCreateRequest request)
-  {
+    @RequestBody @Valid CompanyCreateRequest request) {
     Company company = companyHandlerService.create(request);
 
     return ResponseEntity.status(HttpStatus.CREATED)

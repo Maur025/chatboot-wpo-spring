@@ -10,12 +10,10 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpMessageRequest(String from, @JsonProperty("from_user_id") String fromUserId,
-                               String id, String timestamp, MetaMessageTypeEnum type,
-                               WpTextRequest text, WpReactionRequest reaction, WpAudioRequest audio,
-                               WpDocumentRequest document, WpImageRequest image,
-                               WpStickerRequest sticker, WpVideoRequest video,
-                               WpLocationRequest location, List<WpMessageContactRequest> contacts,
-                               WpMessageContextRequest context, WpMessageButtonRequest button)
-{
+  String id, String timestamp, MetaMessageTypeEnum type, WpTextRequest text,
+  WpReactionRequest reaction, WpAudioRequest audio, WpDocumentRequest document,
+  WpImageRequest image, WpStickerRequest sticker, WpVideoRequest video, WpLocationRequest location,
+  List<WpMessageContactRequest> contacts, WpMessageContextRequest context,
+  WpMessageButtonRequest button) {
 
 }

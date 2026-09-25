@@ -12,27 +12,29 @@ import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
 @Service
-public class ChatGetOrCreateCmd extends
-    AbstractTransactionalRequiredCommand<ChatGetOrCreateCmd.Request, Chat>
-{
+public class ChatGetOrCreateCmd
+  extends
+    AbstractTransactionalRequiredCommand<ChatGetOrCreateCmd.Request, Chat> {
 
-    private final ChatService chatService;
-    private final ChatCreateCmd chatCreateCmd;
+  private final ChatService chatService;
+  private final ChatCreateCmd chatCreateCmd;
 
-    @Override
-    protected Chat run(Request request) {
+  @Override
+  protected Chat run(Request request) {
 
-        Optional<Chat> chatOptional = chatService.findByFromIdentifier(request.fromIdentifier());
+    Optional<Chat> chatOptional = chatService.findByFromIdentifier(request.fromIdentifier());
 
-        return chatOptional.orElseGet(() -> chatCreateCmd.execute(ChatCreateCmd.Request.builder()
-            .fromIdentifier(request.fromIdentifier())
-            .fromUserId(request.fromUserId())
-            .build()));
+    return chatOptional.orElseGet(
+      () -> chatCreateCmd.execute(
+        ChatCreateCmd.Request.builder()
+          .fromIdentifier(request.fromIdentifier())
+          .fromUserId(request.fromUserId())
+          .build()));
 
-    }
+  }
 
-    @Builder
-    public record Request(@NotNull @NotBlank String fromIdentifier, String fromUserId) {
+  @Builder
+  public record Request(@NotNull @NotBlank String fromIdentifier, String fromUserId) {
 
-    }
+  }
 }

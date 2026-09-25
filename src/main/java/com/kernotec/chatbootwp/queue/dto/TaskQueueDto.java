@@ -5,7 +5,6 @@ import lombok.Builder;
 
 @Builder
 public record TaskQueueDto(String from, String fromUserId, String wamId, String timestamp,
-                           MetaMessageTypeEnum type, String body)
-{
+  MetaMessageTypeEnum type, String body) {
 
 }

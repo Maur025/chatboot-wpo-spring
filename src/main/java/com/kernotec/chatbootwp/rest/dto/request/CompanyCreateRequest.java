@@ -9,10 +9,8 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record CompanyCreateRequest(@NotNull String name, String initials, String whoWeAre,
-                                   String view, String mission, String ourMotivation,
-                                   String ourValues, String website, String address,
-                                   @NotNull List<CompanyServiceCreateRequest> services,
-                                   @NotNull List<CompanyContactCreateRequest> contacts)
-{
+  String view, String mission, String ourMotivation, String ourValues, String website,
+  String address, @NotNull List<CompanyServiceCreateRequest> services,
+  @NotNull List<CompanyContactCreateRequest> contacts) {
 
 }

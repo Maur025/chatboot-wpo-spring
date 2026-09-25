@@ -8,7 +8,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpMetadataRequest(@JsonProperty("display_phone_number") String displayPhoneNumber,
-                                @JsonProperty("phone_number_id") String phoneNumberId)
-{
+  @JsonProperty("phone_number_id") String phoneNumberId) {
 
 }

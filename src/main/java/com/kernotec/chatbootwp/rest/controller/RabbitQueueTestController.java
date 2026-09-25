@@ -20,13 +20,13 @@ import org.springframework.web.bind.annotation.RestController;
 @Profile({"dev"})
 public class RabbitQueueTestController {
 
-    private final QueueTaskPublisher queueTaskPublisher;
+  private final QueueTaskPublisher queueTaskPublisher;
 
-    @PostMapping("test-add")
-    @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<String> testQueue(@Valid @RequestBody TaskQueueDto payload) {
-        queueTaskPublisher.publish(payload);
+  @PostMapping("test-add")
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<String> testQueue(@Valid @RequestBody TaskQueueDto payload) {
+    queueTaskPublisher.publish(payload);
 
-        return ResponseEntity.ok("Message sent to queue");
-    }
+    return ResponseEntity.ok("Message sent to queue");
+  }
 }

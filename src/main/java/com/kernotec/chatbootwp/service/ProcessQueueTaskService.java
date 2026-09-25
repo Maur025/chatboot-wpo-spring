@@ -4,5 +4,5 @@ import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 
 public interface ProcessQueueTaskService {
 
-    void processTask(TaskQueueDto task);
+  void processTask(TaskQueueDto task);
 }

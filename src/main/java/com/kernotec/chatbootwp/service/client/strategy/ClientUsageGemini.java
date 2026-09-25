@@ -9,15 +9,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ClientUsageGemini implements ClientUsageStrategy {
 
-    private final ChatClient geminiClient;
+  private final ChatClient geminiClient;
 
-    @Override
-    public ChatClient getChatClient() {
-        return geminiClient;
-    }
+  @Override
+  public ChatClient getChatClient() {
+    return geminiClient;
+  }
 
-    @Override
-    public ClientUsageTypeEnum getClientType() {
-        return ClientUsageTypeEnum.GEMINI;
-    }
+  @Override
+  public ClientUsageTypeEnum getClientType() {
+    return ClientUsageTypeEnum.GEMINI;
+  }
 }

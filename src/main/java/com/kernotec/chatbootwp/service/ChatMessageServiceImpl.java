@@ -15,29 +15,30 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ChatMessageServiceImpl implements ChatMessageService {
 
-    private final ChatGetOrCreateCmd chatGetOrCreateCmd;
-    private final MessageCreateCmd messageCreateCmd;
+  private final ChatGetOrCreateCmd chatGetOrCreateCmd;
+  private final MessageCreateCmd messageCreateCmd;
 
-    @Override
-    @Transactional(propagation = Propagation.REQUIRED)
-    public void persistMessage(TaskQueueDto task, MessageTypeEnum messageType,
-        MetaMessageStatusEnum status)
-    {
-        Chat chat = chatGetOrCreateCmd.execute(ChatGetOrCreateCmd.Request.builder()
-            .fromIdentifier(task.from())
-            .fromUserId(task.fromUserId())
-            .build());
+  @Override
+  @Transactional(propagation = Propagation.REQUIRED)
+  public void persistMessage(TaskQueueDto task, MessageTypeEnum messageType,
+    MetaMessageStatusEnum status) {
+    Chat chat = chatGetOrCreateCmd.execute(
+      ChatGetOrCreateCmd.Request.builder()
+        .fromIdentifier(task.from())
+        .fromUserId(task.fromUserId())
+        .build());
 
-        messageCreateCmd.execute(MessageCreateCmd.Request.builder()
-            .wamId(task.wamId())
-            .timestamp(Long.valueOf(task.timestamp()))
-            .bodyType(task.type())
-            .body(task.body())
-            .status(status)
-            .messageType(messageType)
-            .isBotRead(false)
-            .wasReferred(false)
-            .chatId(chat.getId())
-            .build());
-    }
+    messageCreateCmd.execute(
+      MessageCreateCmd.Request.builder()
+        .wamId(task.wamId())
+        .timestamp(Long.valueOf(task.timestamp()))
+        .bodyType(task.type())
+        .body(task.body())
+        .status(status)
+        .messageType(messageType)
+        .isBotRead(false)
+        .wasReferred(false)
+        .chatId(chat.getId())
+        .build());
+  }
 }

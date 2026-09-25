@@ -16,9 +16,9 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @ConditionalOnWebApplication(type = Type.SERVLET)
 public class JpaConfig {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public AuditorAware<String> auditorAware() {
-        return new AuditorAwareImpl();
-    }
+  @Bean
+  @ConditionalOnMissingBean
+  public AuditorAware<String> auditorAware() {
+    return new AuditorAwareImpl();
+  }
 }

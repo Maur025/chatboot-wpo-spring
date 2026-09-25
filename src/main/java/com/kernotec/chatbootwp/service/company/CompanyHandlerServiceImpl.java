@@ -30,38 +30,35 @@ public class CompanyHandlerServiceImpl implements CompanyHandlerService {
   @Override
   @Transactional(propagation = Propagation.REQUIRED)
   public Company create(CompanyCreateRequest request) {
-    Company company = companyCreateCmd.execute(CompanyCreateCmd.Request.builder()
-      .name(request.name())
-      .initials(request.initials())
-      .whoWeAre(request.whoWeAre())
-      .view(request.view())
-      .mission(request.mission())
-      .ourMotivation(request.ourMotivation())
-      .ourValues(request.ourValues())
-      .website(request.website())
-      .address(request.address())
-      .build());
+    Company company = companyCreateCmd.execute(
+      CompanyCreateCmd.Request.builder()
+        .name(request.name())
+        .initials(request.initials())
+        .whoWeAre(request.whoWeAre())
+        .view(request.view())
+        .mission(request.mission())
+        .ourMotivation(request.ourMotivation())
+        .ourValues(request.ourValues())
+        .website(request.website())
+        .address(request.address())
+        .build());
 
-    if (!request.services()
-      .isEmpty())
-    {
-      List<CompanyService> companyServiceListToCreate = companyServiceEntityMapper.toEntity(
-        request.services());
+    if (!request.services().isEmpty()) {
+      List<CompanyService> companyServiceListToCreate =
+        companyServiceEntityMapper.toEntity(request.services());
 
-      companyServiceListToCreate.forEach(
-        companyService -> companyService.setCompanyId(company.getId()));
+      companyServiceListToCreate
+        .forEach(companyService -> companyService.setCompanyId(company.getId()));
 
       companyServiceService.saveAll(companyServiceListToCreate);
     }
 
-    if (!request.contacts()
-      .isEmpty())
-    {
-      List<CompanyContact> companyContactListToCreate = companyContactEntityMapper.toEntity(
-        request.contacts());
+    if (!request.contacts().isEmpty()) {
+      List<CompanyContact> companyContactListToCreate =
+        companyContactEntityMapper.toEntity(request.contacts());
 
-      companyContactListToCreate.forEach(
-        companyContact -> companyContact.setCompanyId(company.getId()));
+      companyContactListToCreate
+        .forEach(companyContact -> companyContact.setCompanyId(company.getId()));
 
       companyContactService.saveAll(companyContactListToCreate);
     }

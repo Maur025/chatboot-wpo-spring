@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 public class EntityDto implements IDto {
 
-    private UUID id;
-    private Boolean deleted;
+  private UUID id;
+  private Boolean deleted;
 }

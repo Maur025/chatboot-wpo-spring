@@ -6,6 +6,5 @@ import com.kernotec.chatbootwp.queue.dto.TaskQueueDto;
 
 public interface ChatMessageService {
 
-    void persistMessage(TaskQueueDto task, MessageTypeEnum messageType,
-        MetaMessageStatusEnum status);
+  void persistMessage(TaskQueueDto task, MessageTypeEnum messageType, MetaMessageStatusEnum status);
 }

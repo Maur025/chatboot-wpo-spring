@@ -4,9 +4,9 @@ import java.io.Serializable;
 
 public interface Identifiable<ID extends Serializable> extends Serializable {
 
-    ID getId();
+  ID getId();
 
-    default boolean isNew() {
-        return getId() == null;
-    }
+  default boolean isNew() {
+    return getId() == null;
+  }
 }

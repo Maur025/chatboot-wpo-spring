@@ -6,7 +6,7 @@ import jakarta.validation.Valid;
 
 public interface WhatsappWebhookService {
 
-    String verifyWebhook(@Valid VerifyWebhookRequest request);
+  String verifyWebhook(@Valid VerifyWebhookRequest request);
 
-    void handleWebhookEvent(@Valid HandleIncomingWebhookRequest request);
+  void handleWebhookEvent(@Valid HandleIncomingWebhookRequest request);
 }

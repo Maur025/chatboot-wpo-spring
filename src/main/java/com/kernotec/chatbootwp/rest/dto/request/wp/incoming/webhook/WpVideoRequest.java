@@ -8,7 +8,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpVideoRequest(@JsonProperty("mime_type") String mimeType, String sha256, String id,
-                             String caption)
-{
+  String caption) {
 
 }

@@ -14,24 +14,23 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class MessageService extends BaseServiceImpl<Message, UUID> {
 
-    private final MessageRepository repository;
+  private final MessageRepository repository;
 
-    @Override
-    protected String resourceName() {
-        return "Message";
-    }
+  @Override
+  protected String resourceName() {
+    return "Message";
+  }
 
-    @Override
-    protected BaseRepository<Message, UUID> repository() {
-        return repository;
-    }
+  @Override
+  protected BaseRepository<Message, UUID> repository() {
+    return repository;
+  }
 
-    public Optional<Message> findByWamId(String wamId) {
-        return repository.findByWamId(wamId);
-    }
+  public Optional<Message> findByWamId(String wamId) {
+    return repository.findByWamId(wamId);
+  }
 
-    public List<Message> findByFromIdentifierAndTimestamp(String fromIdentifier, Long startTime)
-    {
-        return repository.findByFromIdentifierAndTimestamp(fromIdentifier, startTime);
-    }
+  public List<Message> findByFromIdentifierAndTimestamp(String fromIdentifier, Long startTime) {
+    return repository.findByFromIdentifierAndTimestamp(fromIdentifier, startTime);
+  }
 }

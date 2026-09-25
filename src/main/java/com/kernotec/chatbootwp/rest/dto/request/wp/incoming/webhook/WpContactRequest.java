@@ -8,7 +8,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpContactRequest(WpProfileRequest profile, @JsonProperty("wa_id") String waId,
-                               @JsonProperty("user_id") String userId)
-{
+  @JsonProperty("user_id") String userId) {
 
 }

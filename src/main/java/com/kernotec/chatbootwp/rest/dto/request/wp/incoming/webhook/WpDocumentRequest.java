@@ -8,7 +8,6 @@ import lombok.Builder;
 @Builder
 @JsonInclude(Include.NON_NULL)
 public record WpDocumentRequest(@JsonProperty("mime_type") String mimeType, String sha256,
-                                String id, String filename)
-{
+  String id, String filename) {
 
 }
