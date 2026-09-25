@@ -11,12 +11,12 @@ import lombok.Builder;
 
 @Builder
 @JsonInclude(Include.NON_NULL)
-public record WhatsappMessageRequest(
-  @JsonProperty("messaging_product") MetaMessagingProductEnum messagingProduct,
-  @JsonProperty("recipient_type") MetaRecipientTypeEnum recipientType, String to,
-  MetaMessageTypeEnum type, TextMessageRequest text, MetaMessageStatusEnum status,
-  @JsonProperty("message_id") String messageId,
-  @JsonProperty("typing_indicator") TypingIndicatorRequest typingIndicator) {
+public record WhatsappMessageRequest(@JsonProperty("messaging_product") MetaMessagingProductEnum messagingProduct,
+                                     @JsonProperty("recipient_type") MetaRecipientTypeEnum recipientType,
+                                     String to, MetaMessageTypeEnum type, TextMessageRequest text,
+                                     MetaMessageStatusEnum status,
+                                     @JsonProperty("message_id") String messageId,
+                                     @JsonProperty("typing_indicator") TypingIndicatorRequest typingIndicator) {
 
   public static WhatsappMessageRequest createTextMessage(String recipientPhoneNumber,
     String messageText) {

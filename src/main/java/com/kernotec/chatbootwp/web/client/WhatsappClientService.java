@@ -1,15 +1,18 @@
 package com.kernotec.chatbootwp.web.client;
 
+import java.util.function.Supplier;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClient;
+
 import com.kernotec.chatbootwp.common.enums.MetaMessageStatusEnum;
 import com.kernotec.chatbootwp.config.WpApiConfigProperties;
 import com.kernotec.chatbootwp.web.client.dto.request.WhatsappMessageRequest;
 import com.kernotec.chatbootwp.web.client.dto.response.WhatsappMessageResponse;
-import java.util.function.Supplier;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestClient;
 
 @Slf4j
 @Service
