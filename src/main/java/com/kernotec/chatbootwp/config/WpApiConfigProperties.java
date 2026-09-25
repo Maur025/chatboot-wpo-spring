@@ -14,15 +14,18 @@ import org.springframework.validation.annotation.Validated;
 @Setter
 public class WpApiConfigProperties {
 
-    @NotBlank
-    private String metaAppSecret;
+  @NotBlank
+  private String metaAppSecret;
 
-    @NotBlank
-    private String wpVerifyToken;
+  @NotBlank
+  private String wpVerifyToken;
 
-    private String wpAccessToken;
-    private String wpAppId;
+  private String wpAccessToken;
+  private String wpAppId;
 
-    private String wpApiUrl;
-    private String wpPhoneNumberId;
+  private String wpApiUrl;
+  private String wpPhoneNumberId;
+
+  private Long connectTimeout;
+  private Long readTimeout;
 }

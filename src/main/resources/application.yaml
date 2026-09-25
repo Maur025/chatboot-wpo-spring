@@ -68,16 +68,16 @@ spring:
     listener:
       simple:
         concurrency: 2
-        max-concurrent: 5
         prefetch: 1
         retry:
           enabled: true
-          max-attempts: 3
           initial-interval: 1000
           multiplier: 2.0
           max-interval: 10000
           not-deliverable-exceptions:
             - org.springframework.web.client.HttpClientErrorException
+          max-retries: 3
+        max-concurrency: 5
 
 # LOGGING
 logging:
@@ -92,6 +92,8 @@ wp-api-config:
   wp-app-id: ${WP_APP_ID:}
   wp-api-url: ${WP_API_URL:https://graph.facebook.com/v25.0}
   wp-phone-number-id: ${WP_PHONE_NUMBER_ID:0000}
+  connect-timeout: ${WP_CONNECT_TIMEOUT:5000}
+  read-timeout: ${WP_READ_TIMEOUT:30000}
 
 rabbit-mq-queue-config:
   main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}
