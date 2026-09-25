@@ -16,7 +16,7 @@ public class CompanyResponseTool {
   private final CompanyToolService companyToolService;
 
   @Tool(
-    description = "Busca los datos de la empresa por nombre o sigla. Usar cuando el usuario pregunte por información de la empresa, como nombre, dirección, teléfono, etc.")
+    description = "Busca los datos de la empresa por nombre o sigla. Usar cuando el usuario pregunte por información de la empresa, como nombre, dirección, objetivos, vision, mision.")
   public CompanyResponse searchCompanyData(@ToolParam(
     description = "palabra clave para la busqueda, acepta el nombre o la sigla de la empresa") String keyword)
   {

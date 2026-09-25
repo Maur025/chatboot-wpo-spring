@@ -2,6 +2,7 @@ package com.kernotec.chatbootwp.config;
 
 import com.kernotec.chatbootwp.tools.CompanyContactResponseTool;
 import com.kernotec.chatbootwp.tools.CompanyResponseTool;
+import com.kernotec.chatbootwp.tools.CompanyServiceResponseTool;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ public class ChatClientModelConfig {
 
   private final CompanyResponseTool companyResponseTool;
   private final CompanyContactResponseTool companyContactResponseTool;
+  private final CompanyServiceResponseTool companyServiceResponseTool;
 
   @Value("classpath:prompts/system-prompt.st")
   private Resource systemPromptResource;
@@ -29,7 +31,7 @@ public class ChatClientModelConfig {
   public ChatClient geminiClient(GoogleGenAiChatModel chatModel) throws IOException {
     return ChatClient.builder(chatModel)
       .defaultSystem(getSystemPrompt())
-      .defaultTools(companyResponseTool, companyContactResponseTool)
+      .defaultTools(companyResponseTool, companyContactResponseTool, companyServiceResponseTool)
       .build();
   }
 
@@ -37,7 +39,7 @@ public class ChatClientModelConfig {
   public ChatClient ollamaClient(OllamaChatModel chatModel) throws IOException {
     return ChatClient.builder(chatModel)
       .defaultSystem(getSystemPrompt())
-      .defaultTools(getTools())
+      .defaultTools(companyResponseTool, companyContactResponseTool, companyServiceResponseTool)
       .build();
   }
 
@@ -45,7 +47,7 @@ public class ChatClientModelConfig {
   public ChatClient openAiClient(OpenAiChatModel chatModel) throws IOException {
     return ChatClient.builder(chatModel)
       .defaultSystem(getSystemPrompt())
-      .defaultTools(companyResponseTool, companyContactResponseTool)
+      .defaultTools(companyResponseTool, companyContactResponseTool, companyServiceResponseTool)
       .build();
   }
 
@@ -55,9 +57,5 @@ public class ChatClientModelConfig {
         "{currentDate}", LocalDate.now()
           .toString()
       );
-  }
-
-  private Object[] getTools() {
-    return new Object[]{companyResponseTool, companyContactResponseTool};
   }
 }
