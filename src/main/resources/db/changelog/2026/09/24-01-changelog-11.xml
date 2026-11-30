@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd"
+  objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+  <changeSet id="1790265131007-5" author="mmoya@PragmaInvest.com">
+    <createTable tableName="companies">
+      <column defaultValueComputed="uuid_generate_v4()" name="id" type="uuid">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="pk_companies"/>
+      </column>
+      <column defaultValueBoolean="false" name="deleted" type="boolean">
+        <constraints nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="initials" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="who_we_are" type="TEXT"/>
+      <column name="view" type="TEXT"/>
+      <column name="mission" type="TEXT"/>
+      <column name="our_motivation" type="TEXT"/>
+      <column name="our_values" type="TEXT"/>
+      <column name="website" type="VARCHAR(255)"/>
+      <column name="email" type="VARCHAR(255)"/>
+      <column name="phone" type="VARCHAR(255)"/>
+      <column name="address" type="VARCHAR(255)"/>
+      <column name="other_social_links" type="TEXT"/>
+    </createTable>
+  </changeSet>
+  <changeSet id="1790265131007-6" author="mmoya@PragmaInvest.com">
+    <createTable tableName="company_services">
+      <column defaultValueComputed="uuid_generate_v4()" name="id" type="uuid">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="pk_company_services"/>
+      </column>
+      <column defaultValueBoolean="false" name="deleted" type="boolean">
+        <constraints nullable="false"/>
+      </column>
+      <column name="company_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="description" type="TEXT"/>
+    </createTable>
+  </changeSet>
+  <changeSet id="1790265131007-7" author="mmoya@PragmaInvest.com">
+    <addUniqueConstraint columnNames="initials" constraintName="uc_companies_initials"
+      tableName="companies"/>
+  </changeSet>
+  <changeSet id="1790265131007-8" author="mmoya@PragmaInvest.com">
+    <addUniqueConstraint columnNames="name" constraintName="uc_companies_name"
+      tableName="companies"/>
+  </changeSet>
+  <changeSet id="1790265131007-9" author="mmoya@PragmaInvest.com">
+    <addUniqueConstraint columnNames="name" constraintName="uc_company_services_name"
+      tableName="company_services"/>
+  </changeSet>
+
+</databaseChangeLog>

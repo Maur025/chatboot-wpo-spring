@@ -1,0 +1,9 @@
+spring:
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        model: ${OLLAMA_MODEL:llama3.2:3b}
+        temperature: ${MODEL_TEMPERATURE:0.4}
+        top-p: ${MODEL_TOP_P:0.85}
+        num-predict: ${MODEL_OUTPUT_TOKENS:2048}

@@ -1,18 +1,108 @@
+# SERVER
+server:
+  port: ${PORT_APP:8080}
+
+#APP
+kernotec:
+  info:
+    title: ${APP_TITLE:CHATBOOT WP}
+    description: ${APP_DESCRIPTION:Chatboot WP operational API}
+    version: ${APP_VERSION:local}
+  servers:
+    - url: ${APP_SERVER_URL:http://localhost:8080}
+      description: ${APP_SERVER_DESCRIPTION:API of Chatboot WP application}
+
 spring:
+
   application:
     name: chatbootwp
-  ai:
-    google:
-      genai:
-        api-key: ${GOOGLE_AI_API_KEY}
-        chat:
-          options:
-            model: gemini-3.1-flash-lite
 
+  # SERVERLET
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  # LIQUIBASE
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+    default-schema: ${DB_SCHEMA:public}
+
+  # JPA
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyJpaCompliantImpl
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:public}
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+
+  # DATASOURCE
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
-    username: ${DB_NAME}
+    username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
+    hikari:
+      connection-timeout: 30000
+      idle-timeout: 30000
+      max-lifetime: 60000
+      minimum-idle: 5
+      maximum-pool-size: 10
+
+  # RABBITMQ
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq-chatboot}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        concurrency: 2
+        prefetch: 1
+        retry:
+          enabled: true
+          initial-interval: 1000
+          multiplier: 2.0
+          max-interval: 10000
+          not-deliverable-exceptions:
+            - org.springframework.web.client.HttpClientErrorException
+          max-retries: 3
+        max-concurrency: 5
+
+# LOGGING
+logging:
+  level:
+    root: ${LOGGING_LEVEL:WARN}
+
+
+wp-api-config:
+  meta-app-secret: ${META_APP_SECRET}
+  wp-verify-token: ${WP_VERIFY_TOKEN}
+  wp-access-token: ${WP_ACCESS_TOKEN:}
+  wp-app-id: ${WP_APP_ID:}
+  wp-api-url: ${WP_API_URL:https://graph.facebook.com/v25.0}
+  wp-phone-number-id: ${WP_PHONE_NUMBER_ID:0000}
+  connect-timeout: ${WP_CONNECT_TIMEOUT:5000}
+  read-timeout: ${WP_READ_TIMEOUT:30000}
+
+rabbit-mq-queue-config:
+  main-queue: ${RABBITMQ_MAIN_QUEUE:task.process.queue}
+  main-exchange: ${RABBITMQ_MAIN_EXCHANGE:task.exchange}
+  routing-key: ${RABBITMQ_ROUTING_KEY:task.process.key}
+
+  dlq-queue: ${RABBITMQ_DLQ_QUEUE:task.process.dlq}
+  dlq-exchange: ${RABBITMQ_DLQ_EXCHANGE:task.dlx}
+  dlq-routing-key: ${RABBITMQ_DLQ_ROUTING_KEY:task.process.dlq.key}
+
+chatbot-client-config:
+  main-ai-client: ${MAIN_AI_CLIENT:GEMINI}
